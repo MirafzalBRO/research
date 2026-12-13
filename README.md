@@ -14,7 +14,7 @@ Full proposal: [docs/proposal.md](docs/proposal.md)
 ## Status
 
 - Literature investigation: done (see `docs/literature/`)
-- Research question and method: drafted, with open decisions listed in [docs/decisions.md](docs/decisions.md)
+- Experimental protocol: fixed (v1.0, `docs/proposal.md`); remaining checks in [docs/decisions.md](docs/decisions.md)
 - Experiment: **not started**. No data has been collected and no models have been run.
 
 ## Repository layout

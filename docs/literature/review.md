@@ -19,9 +19,9 @@ Last updated: 2026-12-13. Full reference details and verification status: `refer
 | R2 | Galyukshev and Alimova 2026 | Peer reviewed, ACL 2026 SRW | Tokenizer features vs accuracy, 8 Turkic languages in 12 script varieties, incl. Uzbek Latin and Cyrillic (735 TUMLU items), plus Global MMLU | Fertility alone weak (R² = 0.09); subword-length spread r = +0.55; 3-feature proxy R² = 0.75 | Correlational, across languages; cross-model R² = 0.55 | Overhead vs accuracy across languages: covered |
 | R3 | Gorgona AI 2026 | Industry report, not peer reviewed, authors not named; read via press only | Token counts, 15 tokenizers, 1,337 parallel texts; Latin, Cyrillic, apostrophe variants, new alphabet; checked on 7,808 real requests | Uzbek Latin 1.55–2.17× English tokens; consistent apostrophes save up to 5% (Qwen 4.2%, Claude 1.9%, OpenAI 0.6%, Gemini 0%); Cyrillic +7–23% except Claude; new alphabet changes counts 2–4% | Answer quality not tested (stated by authors) | Cost side: fully covered |
 | R4 | Kurbanov 2026 | Unpublished; GitHub only | Tokenizers only (Qwen2.5-1.5B, Llama-3.2-1B, Gemma-2-2B): fertility, Latin/Cyrillic transliteration, oʻ/gʻ spelling, morpheme alignment | No numbers on the repository page | Labels made by an AI, not native-verified | Tokenizer-level apostrophe effect (once published) |
-| R5 | UzBLiMP, Norbaev and Matniyozov 2026 | arXiv preprint; read via summary page only | 2,400 grammar minimal pairs in current Latin, Cyrillic, reformed Latin; 43 open + 10 chat models | Monolingual models lose 5–48 points on the other alphabet; large open models lose 6.8–18 on reformed alphabet; frontier ~100% | Grammar only; no code linked | Reformed alphabet on grammar: covered |
+| R5 | UzBLiMP, Norbaev and Matniyozov 2026 | arXiv preprint; full text read | 2,400 grammar minimal pairs (16 phenomena) in current Latin, Cyrillic, reformed Latin; 43 open models scored by sentence log-probability + 10 chat models prompted | Single-script models lose 5.0–47.8 points in the other script; larger open models lose 6.8–18.0 on reformed Latin, more when only the correct sentence has a new letter; prompted chat models lose ≤0.4; models that know less grammar follow token counts and familiar spellings, sometimes below chance | Grammar only; apostrophe variants not tested; reformed Latin scored only where the tokenizer has no unknown token; validation partly non-independent | Reformed alphabet on grammar: covered. Token-count bias in likelihood scoring: shown. Apostrophe variants and exam QA: not covered |
 | R6 | Yusupov, Salaev et al. 2026 | Submitted to IEEE Access; GitHub README | Morphology-aware tokenizers; news classification with small Transformer | Macro-F1 72.0 vs 69.8 for plain BPE | No LLMs; treats all apostrophe forms as equal | Tokenizer → downstream for Uzbek, outside LLMs |
-| R7 | deJonge and Chambers 2026 | Peer reviewed, WNUT 2026; abstract only | Fragility of open LLMs to everyday lookalike Unicode characters | Tokenization is not the only cause; larger models not guaranteed robust | Languages not confirmed | General method; not Uzbek |
+| R7 | deJonge and Chambers 2026 | Peer reviewed, WNUT 2026; full PDF read | Homoglyph lookalikes for ASCII letters and digits (codebox/homoglyph set); letter/digit ID, word recovery, phone numbers, MMLU with 20% characters swapped; Gemma 3, Llama 3.2, OLMo 2, Qwen3, Mistral, GPT models | Large MMLU drops (Qwen almost 50%); tokenization plus log model size explain fragility across models (R² = 0.73) | English/ASCII only; no apostrophe or quotation-mark swaps; adversarial-style symbols rather than real spelling variants | Shows character noise can break LLMs and links it to tokenization across models. Does not cover natural Uzbek variants or within-model item-level tests |
 | R8 | Staffini 2026 | Peer reviewed, LoResLM 2026 | Orthographic perturbations (diacritics, apostrophes) on Ladin variety identification | Diacritic stripping hurt most; apostrophe normalisation changed no sentences; fertility weakly linked to robustness | Classifiers, not LLM QA | Method template, other language |
 | R11 | Kletz et al. 2026, "Are Language Models Script-Aware?" | arXiv 2610.08037 v1; comment says accepted to AACL-IJCNLP 2026 (proceedings not found); full text read | Output-script fidelity and script-instruction following; Crimean Tatar, Kazakh, Serbian, French, English; 1,000 items each; 5 open 7–8B + 7 API models; GlotLID | Latin input → Latin output ≥98.9%; Cyrillic fidelity 13.4%–98%; prompt language shifts results 10–12 points; LLM-judged quality stable within ~0–10 points across scripts | Measures output script, not correctness; quality on 10% sample by LLM judge; GlotLID errors; older models; no Uzbek, no apostrophes | Script affects behaviour; whole-script changes leave quality fairly stable. Does not cover within-script spelling or graded answers |
 
@@ -37,6 +37,19 @@ Less direct: TokLens [R9], Token Tax [R10], UzbekPER [R12], Saidzoda et al. [R13
 | Tokenization overhead vs downstream accuracy | Covered across languages | R2, R9, R10; within-language controlled test missing |
 | Effects differ between Uzbek and comparable languages | Partly covered | R1, R2 on overall accuracy; apostrophe effects not compared; low priority |
 
+## Second pass (2026-12-13): what changed
+
+- **R5 read in full.** UzBLiMP warns that likelihood scoring of whole sentences favours the version with fewer tokens.
+  Our design avoids this: all four options are converted identically and we read only the answer-letter probability.
+  Its reformed-alphabet losses (6.8–18 points for likelihood-scored open models, ≤0.4 for prompted chat models) make
+  H3 plausible for open models.
+- **R7 read in full.** It uses exotic lookalike symbols in English, not real spelling variants, and links fragility to
+  tokenization across models. Our contribution stays distinct: natural Uzbek variants, within-model and item-level.
+- **R10 verified:** peer reviewed at AfricaNLP 2026.
+- **R3:** the full report was located but could not be read here; press sources agree answer quality was not tested.
+- **Datasets inspected (R16, R17):** TUMLU-mini writes oʻ/gʻ almost always with ‘ (U+2018); Belebele almost always with ASCII '.
+  The benchmark data themselves are inconsistent, which supports the study's relevance.
+
 ## Not yet searched
 
-Google Scholar, Russian- and Uzbek-language journals. Full texts of R3 (Google Drive report), R5 and R7 not read.
+Google Scholar, Russian- and Uzbek-language journals.

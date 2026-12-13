@@ -1,102 +1,178 @@
-# Research proposal
+# Experimental protocol (v1.0)
 
-Last updated: 2026-12-13. Status: draft, experiment not started.
+Last updated: 2026-12-13. Status: protocol fixed; experiment **not started**. Decision records: `decisions.md`.
+Reference IDs [R#] are in `literature/references.md`.
 
 ## 1. Research question
 
-When only the character used in Uzbek oʻ and gʻ changes, or the letters are replaced by the officially
-adopted Ö and Ğ, does a large language model change which answer it chooses on the same multiple-choice
-question? Does the size of the change follow the number of extra tokens each spelling produces?
+When only the character used in Uzbek oʻ and gʻ changes, does a large language model change which answer it
+chooses on the same multiple-choice question? Does the size of the change follow the extra tokens each spelling
+creates? As a secondary condition: does writing these letters as the officially adopted Ö and Ğ change answers?
 
-## 2. Hypotheses
+## 2. Hypotheses (pre-specified)
 
-- **H1.** Within each model, spellings that its tokenizer splits into more tokens give lower accuracy and
-  more answer flips than its best-tokenized spelling.
-- **H2.** Normalising mixed, real-world spelling to one form recovers most of that loss.
-- **H3.** Ö/Ğ lowers accuracy more than any apostrophe variant in models trained before the alphabet reform,
-  because these forms are rare in training data.
+- **H1.** Within each model, apostrophe variants that its tokenizer splits into more tokens give more answer flips
+  and lower accuracy than C1, beyond the noise floor (NF).
+- **H2.** Normalising mixed spelling (C6) to one form (N) recovers most of the C6 loss.
+- **H3 (secondary).** Ö/Ğ (C7) lowers accuracy more than any apostrophe variant, because all selected models were
+  released before the October 2026 alphabet law [R15], so these spellings are rare in their training data.
 
-Expected size (a guess, not evidence): small, at most a few accuracy points. Larger in small models, near
-zero for tokenizers that already normalise apostrophes. Prior work that points to small effects:
-Gorgona AI (apostrophe choice changes token counts by 0.6–4.2%) and Kletz et al. 2026 (answer quality fairly
-stable across whole-script changes). See `literature/review.md`.
+Null result plan: if differences stay within ±2 accuracy points and flips do not exceed NF, we report that Uzbek
+apostrophe variation does not materially change these models' answers, with confidence intervals.
 
-## 3. Why it is original (and its limits)
+## 3. Official alphabet (verified)
 
-- Prior Uzbek work measured **token cost** of apostrophe variants and scripts (Gorgona AI 2026; Kurbanov
-  2026, unpublished) but did not test answers. Gorgona states answer quality was not tested.
-- Prior work linking tokenization to accuracy compares **different languages** (Galyukshev and Alimova 2026;
-  TokLens 2026; Token Tax 2025), so tokenization is confounded with training data. Changing one character
-  inside the same question removes that confound.
-- UzBLiMP (2026 preprint) tested the reformed alphabet on grammar judgements only, not on exam reasoning.
-- Limit: robustness to typing variation is a standard idea in NLP. The claim is narrow: a controlled,
-  within-Uzbek test linking token overhead to answer changes, including the Ö/Ğ reform.
+Law OʻRQ-1184 of 21 October 2026, amending the 1993 Latin alphabet law [R15]. It enters into force six months
+after official publication (press reports give 22 April 2027). The new alphabet has 28 letters plus the tutuq belgisi ʼ.
+
+| Current | New | Affects oʻ/gʻ? | Role in this study |
+| --- | --- | --- | --- |
+| Oʻ oʻ | Ö ö | yes | Secondary condition C7 |
+| Gʻ gʻ | Ğ ğ | yes | Secondary condition C7 |
+| Sh sh | Ş ş | no | Exploratory only (C8) |
+| Ch ch | Ç ç | no | Exploratory only (C8) |
+| ng (listed as a letter combination) | removed from the letter list; spelling n+g unchanged | no | Not manipulated |
+| ʼ tutuq belgisi | kept | no | Never changed in any condition |
+
+Use precomposed NFC code points: Ö U+00D6, ö U+00F6, Ğ U+011E, ğ U+011F; for C8 Ş U+015E, ş U+015F, Ç U+00C7,
+ç U+00E7. The Ş/Ç code points (cedilla, not comma-below) are taken from the printed letter forms and must be
+confirmed by copying from the official text before C8 is run.
+
+**Why primary vs secondary:**
+
+- **Primary, C1–C6 (apostrophe variants).** Only the code point of one mark changes. Letters, word boundaries and
+  morphology are identical, so any effect is purely orthographic noise of the kind users produce. The datasets
+  themselves differ: TUMLU-mini uses ‘ (U+2018) in 2,310 of 2,361 oʻ/gʻ occurrences, while Belebele uzn_Latn uses
+  ASCII ' (9,243 of 9,271). Variation is real, not hypothetical.
+- **Secondary, C7 (Ö/Ğ).** It changes the same positions one-to-one, but replaces a letter+mark pair with a single
+  new letter that postdates every selected model. It tests unseen orthography, a different mechanism from typing
+  noise. That is why it is a secondary condition, as decided on 2026-12-13.
+- **Exploratory, C8 (Ö, Ğ, Ş, Ç).** Ş/Ç change sh/ch, not oʻ/gʻ. In TUMLU-mini they occur 1,854 (sh) and 1,239 (ch)
+  times in 599 of 700 items, so adding them would confound the apostrophe question. Their grammar-level effect is
+  already partly measured by UzBLiMP [R5]. C8 is run only if time allows, on primary models, as a description, with no
+  hypothesis test.
 
 ## 4. Conditions
 
-Every condition uses the same items, options, option order and prompt. Only the character after o/g changes,
-in both question and options. The tutuq belgisi (for example maʼno, taʼlim) is left unchanged in all conditions.
+All conditions use the same items, options, option order, prompt and scoring. Only the mark (or letter) at oʻ/gʻ
+positions changes, in question and options.
 
-| Code | Form of oʻ / gʻ | Unicode | Purpose |
+| Code | oʻ / gʻ written as | Code point | Tier |
 | --- | --- | --- | --- |
-| C0 | As in the source dataset | varies | Original text |
-| C1 | oʻ gʻ | U+02BB | Official form; baseline |
-| C2 | o‘ g‘ | U+2018 | Common in news and word processors |
-| C3 | o' g' | U+0027 | Most common when typing |
-| C4 | o\` g\` | U+0060 | Informal substitute |
-| C5 | oʼ gʼ | U+02BC | Used by some software and keyboards |
-| C6 | Mixed | C1–C5 per occurrence, fixed seed | Imitates real-world text |
-| C7 | Ö ö, Ğ ğ | U+00D6/U+00F6, U+011E/U+011F | Officially adopted forms (extra condition) |
-| C8 (optional, open decision) | Ö, Ğ, Ş, Ç | also changes sh/ch | Full new alphabet; reported separately |
-| N | C6 normalised to each model's best form | – | Tests H2 |
+| C0 | Source text unchanged | as in dataset | Reference |
+| C1 | oʻ gʻ | U+02BB | Primary baseline (official form) |
+| C2 | o‘ g‘ | U+2018 | Primary (TUMLU's native form) |
+| C3 | o' g' | U+0027 | Primary (Belebele's native form) |
+| C4 | o\` g\` | U+0060 | Primary |
+| C5 | oʼ gʼ | U+02BC (same character as the official tutuq belgisi) | Primary |
+| C6 | Mixed: C1–C5 drawn per occurrence, seed 2027 | – | Primary |
+| N | C6 normalised to the model's best single form, chosen on the pilot items only | – | Primary (H2) |
+| NF | C1 text plus k double spaces at random word boundaries (k = number of oʻ/gʻ in the item), seed 2027 | – | Control |
+| C7 | Ö ö, Ğ ğ | U+00D6/F6, U+011E/1F | Secondary |
+| C8 | Ö, Ğ, Ş, Ç | see §3 | Exploratory |
 
-## 5. Datasets
+## 5. Datasets (verified 2026-12-13)
 
-| Dataset | Size | Task | Status |
-| --- | --- | --- | --- |
-| TUMLU-mini, Uzbek Latin | 700 (7 subjects × 100, incl. maths) | Exam multiple choice | Peer-reviewed (ACL 2025). To check: licence, apostrophe used, share of items with oʻ/gʻ |
-| Belebele, uzn_Latn | 900 (not yet confirmed) | Reading comprehension | To check: split exists, licence |
-| UzLiB | not stated | Linguistics quiz | Not recommended: spelling questions are changed by the manipulation |
+| Dataset | Version | Uzbek coverage | Licence | Use |
+| --- | --- | --- | --- | --- |
+| TUMLU-mini [R1, R16], Hugging Face `jafarisbarov/TUMLU-mini`, config `uzbek` | commit 3523de73e1d1d784118d328f40b49d53afd6f334 (2026-10-14) | 700 test + 35 dev items; Latin script only in this release; 7 subjects × 100; 554 of 700 test items contain oʻ/gʻ | CC BY 4.0 | **Primary** |
+| Belebele [R17], `facebook/belebele`, config `uzn_Latn` | commit c8e56b6fb6e58e7000e648ffb8828375ac7c059b (2026-11-30) | 900 items, Northern Uzbek, Latin script; 898 contain oʻ/gʻ; no Uzbek Cyrillic config | CC BY-SA 4.0 (derived copies must keep this licence) | **Secondary**, full run only |
 
-## 6. Candidate models
+TUMLU-mini contains no item whose options differ only in the oʻ/gʻ mark (checked automatically), so no question is
+invalidated by the manipulation. Belebele writes oʻ/gʻ with ASCII ', the same character often used for the tutuq
+belgisi (for example moʼtabar). Belebele therefore needs a native-speaker word list to separate the two before use.
 
-| Model | Sizes | Reason | Access |
-| --- | --- | --- | --- |
-| Qwen2.5-Instruct | 1.5B, 3B, 7B | One tokenizer, three sizes | Open |
-| Llama-3.2-Instruct | 1B, 3B | Different tokenizer family | Gated (free approval) |
-| Gemma-2-it | 2B, 9B | Google tokenizer family | Gated (free approval) |
-| Uzbek-tuned open model | ~8B | Does Uzbek training remove the effect? | Not yet identified (unverified) |
-| Gemini, free API tier (optional) | – | Possible negative control (Gemini tokenizer reportedly normalises apostrophes) | Free-tier limits |
+## 6. Models
 
-Hardware: free Google Colab T4; 7–9B models in 4-bit.
+All open weights, pinned by commit, run with the same code on Google Colab (T4, 16 GB). 7–9B models are loaded in
+4-bit NF4 (bitsandbytes); 1.5B and 3B models in float16.
 
-## 7. Measures
+| Model (Hugging Face) | Commit | Licence | Access | Role |
+| --- | --- | --- | --- | --- |
+| Qwen/Qwen2.5-7B-Instruct | a09a35458c | Apache-2.0 | Open | Primary; pilot |
+| behbudiy/Llama-3.1-8B-Instruct-Uz | a3df2de529 | Llama 3.1 | Open | Primary; pilot; Uzbek-tuned, same tokenizer as the next |
+| meta-llama/Llama-3.1-8B-Instruct | 0e9e39f249 | Llama 3.1 | Gated (manual approval) | Primary; base for the Uzbek-tuned model |
+| google/gemma-2-9b-it | 11c9b309ab | Gemma terms | Gated (manual approval) | Primary; third tokenizer family |
+| Qwen/Qwen2.5-1.5B-Instruct | 989aa7980e | Apache-2.0 | Open | Size series |
+| Qwen/Qwen2.5-3B-Instruct | aa8e725379 | Qwen research licence ("other") | Open | Size series |
 
-Score each option by model log-likelihood (deterministic; no text generation).
+Fallback if gated access is refused: Qwen/Qwen3-8B (b968826d9c, Apache-2.0, open) replaces Gemma-2-9B. If Llama-3.1-8B
+is refused, the Uzbek-tuned model stays without its base comparison.
+Excluded: API models (versions change silently, and tokenizers are not all public, so not reproducible); Llama-3.2
+1B/3B (redundant with the Qwen size series). The Uzbek-tuned model's training data has not been verified from its card.
 
-- **Flip rate:** share of items whose chosen option differs from C1; harmful (correct→wrong) and helpful
-  (wrong→correct) reported separately.
-- **Confidence shift:** change in the correct option's probability, or its margin over the best wrong option.
-- **Accuracy:** per condition, model and subject, with 95% bootstrap intervals. Paired difference from C1
-  by McNemar's test, Holm correction.
-- **Tokenization:** tokens per item, extra tokens vs C1, tokens per affected word. Optional: vocabulary
-  coverage measure from Kletz et al. 2026.
-- **Key test:** within each model, logistic regression of flip on extra tokens and number of oʻ/gʻ in the item.
-  Poster version: Spearman correlation of extra tokens with confidence shift.
+## 7. Prompting and scoring
 
-## 8. Controls
+**Zero-shot**, using each model's chat template, with an instruction in English (identical in all conditions):
 
-1. Round-trip check: map every variant back to C1; text must be byte-identical.
-2. Only replace an apostrophe-like mark directly after o, O, g, G; hand-check edge cases (quotation marks).
-3. Items without oʻ/gʻ are identical across conditions and must show zero flips.
-4. Instructions in English, identical across conditions; few-shot examples converted like the test item.
-5. Same option letters, order and scoring code; run C1 twice to confirm identical results.
-6. Noise floor: one meaning-neutral change (for example a double space) to show how much any small change moves answers. Pilot first.
-7. Pin model revisions and library versions.
-8. A native speaker checks 30 converted C7 items.
+> The following is a multiple-choice question in Uzbek. Answer with the letter of the correct option only.
+> {question}
+> A. {option 1} … D. {option 4}
+> Answer:
 
-## 9. Plan
+The answer is read from the next-token probabilities of A, B, C and D, normalised over the four. There is one forward
+pass per item and condition, with no sampling, so the result is deterministic.
 
-1. Settle open decisions (`decisions.md`).
-2. Pilot: 100 TUMLU-mini items, 2 models, conditions C1, C3, C7 and the noise floor. Estimate effect size.
-3. Full run, analysis, write-up and 250-word English abstract by 3 January 2027.
+Why zero-shot:
+
+1. Few-shot examples would also need converting, which doubles the manipulated text and mixes example effects with
+   item effects.
+2. Only 35 dev items exist, so example choice would add variance.
+3. Zero-shot matches how students actually use chatbots.
+4. Effects are compared within each model across conditions, so low absolute accuracy is acceptable if above chance.
+
+Chain-of-thought is excluded, because sampling makes it nondeterministic and it is too costly on free GPUs.
+
+## 8. Measures and analysis
+
+- **Flip rate** vs C1: harmful (correct→wrong) and helpful (wrong→correct) counted separately.
+- **Confidence shift:** change in the probability of the gold option vs C1 (mean absolute and signed).
+- **Accuracy** per condition, model and subject; 95% bootstrap intervals (10,000 resamples of items).
+- **Tests:** McNemar (C2–C6 vs C1, C7 vs C1, N vs C6, each condition vs NF), with Holm correction within each model.
+- **Tokenization:** tokens per item per condition; extra tokens vs C1; tokens per affected word.
+- **Key test (H1):** per model, logistic regression of flip (vs C1) on extra tokens, number of oʻ/gʻ, and subject.
+  Poster version: Spearman correlation of extra tokens with absolute confidence shift.
+- Items without oʻ/gʻ (146 in TUMLU-mini) are excluded from effect estimates and used as a check (must not change).
+
+## 9. Controls
+
+1. **Round trip:** every converted item, mapped back to C1, must be byte-identical to C1.
+2. Only an apostrophe-like mark directly after o, O, g or G is replaced. TUMLU-mini writes its tutuq belgisi with ’ or ʼ,
+   never after o/g, so no ambiguity arises there. Belebele needs the word list (§5).
+3. Items without oʻ/gʻ must be identical across conditions and give identical outputs.
+4. **Determinism:** run C1 twice per model; outputs must be identical.
+5. **Noise floor (NF):** k double spaces at random word boundaries. This is a meaning-neutral, non-orthographic change
+   that also adds tokens. It shows how much any small surface change moves answers. An apostrophe effect counts only
+   if it exceeds NF.
+6. Pinned dataset and model commits; library versions recorded in the run log.
+7. A native speaker checks 30 random C7 items (and C8, if run).
+
+## 10. Pilot and go/no-go
+
+**Pilot:** 100 TUMLU-mini test items containing oʻ/gʻ, stratified about 14 or 15 per subject (seed 2027).
+Models: Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct-Uz (both open, so the pilot is not blocked by gated access).
+Conditions: C1, C2, C3, C6, C7, NF, plus a repeat of C1.
+
+**Technical gates** (all must pass; one fix attempt allowed):
+
+- T1: round trip byte-identical for 100% of items.
+- T2: repeat of C1 gives identical outputs.
+- T3: every item has exactly 4 options and a parseable gold letter.
+- T4: measured speed projects the full TUMLU run (700 items × 10 conditions) at no more than 3 hours per 7–9B model.
+
+**Validity gate:** V1: at least one pilot model scores ≥ 40% on C1 (chance is 25%). A model below 35% is reported as
+exploratory only.
+
+**Decision (by 18 December 2026):**
+
+- **GO, main framing:** T1–T4 and V1 pass, and in at least one model a primary condition's flip rate exceeds NF's
+  by ≥ 3 percentage points, or its mean absolute confidence shift is ≥ 2× NF's. Run the full protocol.
+- **GO, null framing:** gates pass but the effect criterion is not met. Still run the full 700 items, because 100 items
+  give low power, and frame the study as a robustness test with the null-result plan in §2.
+- **NO-GO:** a technical gate still fails after one fix, or V1 fails for both models. Redesign: switch the primary
+  dataset to Belebele (reading comprehension, which may be easier) with Qwen2.5-7B only.
+
+## 11. Timeline
+
+Pilot 15–17 Dec; decision 18 Dec; full run 19–24 Dec; analysis 25–28 Dec; write-up and English abstract
+29 Dec – 2 Jan; submit by 3 Jan 2027.
