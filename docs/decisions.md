@@ -17,6 +17,7 @@
 | 2026-12-13 | Zero-shot, English instruction, next-token letter probabilities; no chain-of-thought | Few-shot examples would also be manipulated; deterministic; cheap (proposal §7) |
 | 2026-12-13 | Noise floor = k double spaces at random word boundaries (k = oʻ/gʻ count) | Meaning-neutral, non-orthographic, adds tokens; effects must exceed it |
 | 2026-12-13 | Pilot go/no-go rules fixed in advance (proposal §10) | Avoids deciding after seeing results |
+| 2026-12-13 | Pilot adds C4 and C5; V1 kept at 40% with the 49% always-B baseline reported beside it (Gulbahor) | N must be chosen on pilot items; changing a pre-registered gate after seeing gold answers is harder to defend |
 | 2026-12-13 | Pilot code ready (`experiments/pilot/`); team runs it in Colab on a T4 | Container has no GPU |
 
 ## Still open (blockers and checks)
@@ -27,6 +28,5 @@
 4. **Ş/Ç code points:** confirm cedilla forms (U+015E/U+00C7) by copying from the official law text before C8.
 5. **Uzbek-tuned model card:** training data and script not yet verified.
 6. **Repository licence:** not chosen.
-7. **Pilot issues awaiting a decision** (details in `experiments/pilot/README.md`): V1 can be passed by always
-   answering B (49% of pilot items); N needs C4/C5, which the pilot does not run; NF cannot add all k spaces in
-   pilot items 516 and 622. The protocol is unchanged until these are decided.
+7. **Pilot NF shortfall:** items 516 and 622 cannot get all k double spaces; kept with the achieved count
+   (see `experiments/pilot/README.md`).

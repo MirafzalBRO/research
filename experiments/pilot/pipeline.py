@@ -22,7 +22,8 @@ PILOT_MODELS = {
     "behbudiy/Llama-3.1-8B-Instruct-Uz": "a3df2de52950c8f2427245acc7c18907c7d79964",
 }
 # Protocol §10: pilot conditions. "C1_repeat" is the determinism check (T2).
-PILOT_CONDITIONS = ["C1", "C2", "C3", "C6", "C7", "NF", "C1_repeat"]
+# C4 and C5 added 2026-12-13 (team decision) so that N can be chosen on pilot items as §3 requires.
+PILOT_CONDITIONS = ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "NF", "C1_repeat"]
 N_PILOT = 100
 SEED = uzorth.SEED
 LETTERS = ["A", "B", "C", "D"]

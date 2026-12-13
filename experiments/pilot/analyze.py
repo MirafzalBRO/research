@@ -111,6 +111,9 @@ def analyze_model(rows, log):
             e["meets_effect_criterion"] = (e["delta_vs_NF_points"] >= 3.0) or (e["MACS"] >= 2 * nf["MACS"])
     res["effects"] = eff
     res["effect_met_primary"] = [c for c in PRIMARY_PILOT if eff.get(c, {}).get("meets_effect_criterion")]
+    # N: the single form (C1-C5) with the highest pilot accuracy; ties go to the earlier form (C1 first).
+    singles = [c for c in ["C1", "C2", "C3", "C4", "C5"] if c in acc]
+    res["N_best_form"] = max(singles, key=lambda c: (acc[c]["acc"], -singles.index(c)))
     res["nf_shortfalls"] = log.get("nf_shortfalls", [])
     return res
 
@@ -123,7 +126,7 @@ def t1_check(data_path, item_ids):
         it = items[i]
         sites = U.find_sites(it["fields"])
         c1, _ = P.build_condition(it, "C1")
-        for cond in ["C2", "C3", "C6", "C7"]:
+        for cond in ["C2", "C3", "C4", "C5", "C6", "C7"]:
             f, _ = P.build_condition(it, cond)
             if [U.round_trip(x) for x in f] != c1 or U.diff_only_at_sites(it["fields"], f, sites, 1 if cond == "C7" else 2):
                 bad.append((i, cond))

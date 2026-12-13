@@ -151,7 +151,9 @@ Chain-of-thought is excluded, because sampling makes it nondeterministic and it 
 
 **Pilot:** 100 TUMLU-mini test items containing oʻ/gʻ, stratified about 14 or 15 per subject (seed 2027).
 Models: Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct-Uz (both open, so the pilot is not blocked by gated access).
-Conditions: C1, C2, C3, C6, C7, NF, plus a repeat of C1.
+Conditions: C1, C2, C3, C4, C5, C6, C7, NF, plus a repeat of C1. (C4 and C5 added 13 Dec 2026 so that N can be
+chosen on the pilot items; N = the single form C1–C5 with the highest pilot accuracy, ties to C1. The effect criterion
+still uses C2, C3 and C6 only.)
 
 **Technical gates** (all must pass; one fix attempt allowed):
 

@@ -1,6 +1,6 @@
 # Pilot (protocol v1.0, `docs/proposal.md` §10)
 
-100 TUMLU-mini Uzbek items × 7 conditions (C1, C2, C3, C6, C7, NF, C1 repeat) × 2 models.
+100 TUMLU-mini Uzbek items × 9 conditions (C1–C7, NF, C1 repeat) × 2 models.
 This folder implements the protocol exactly as written. Places where the protocol is silent or has a problem are
 listed under "Methodological issues"; none of them has been changed in the code without a decision.
 
@@ -95,9 +95,9 @@ exam-style use, as no effect.
 
 1. **V1 can be passed by always answering B.** 49 of the 100 pilot items (346/700 overall) have gold answer B,
    so a model that always says B scores 49%, above the 40% gate. `analyze.py` reports the majority baseline and
-   each model's answer distribution next to V1 but applies V1 as written.
-2. **N needs C4 and C5, which the pilot does not run.** N is "the model's best single form, chosen on the pilot
-   items", but C4 (`) and C5 (ʼ) are not pilot conditions. Adding them costs 200 more passes per model.
+   each model's answer distribution next to V1 but applies V1 as written (decided 13 Dec).
+2. **N needed C4 and C5.** Decided 13 Dec: C4 and C5 are now pilot conditions. N is the single form (C1–C5) with
+   the highest pilot accuracy, ties to C1 (our reading of "best"). The effect criterion still uses C2, C3, C6 only.
 3. **NF shortfall** on items 516 and 622 (above).
 4. **2 × MACS(NF) has no floor.** If NF barely moves probabilities, a tiny MACS can pass the 2× rule.
    Not changed; both MACS values are reported so the reader can judge.
