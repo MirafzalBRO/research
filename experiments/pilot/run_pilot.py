@@ -9,6 +9,7 @@ aggregated here; see analyze.py.
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import platform
 import time
@@ -27,7 +28,12 @@ def load_model(name, revision, quant):
     # Download the pinned revision without any LoRA adapter files. Some repositories (e.g.
     # behbudiy/Llama-3.1-8B-Instruct-Uz) ship full merged weights plus a leftover adapter_config.json;
     # with peft installed, transformers would then try to load the adapter's gated base model instead.
-    path = snapshot_download(name, revision=revision, ignore_patterns=["adapter_config.json", "adapter_model.*"])
+    # The files go to a dedicated folder rather than the shared Hugging Face cache, because a cache
+    # snapshot can still hold an adapter_config.json from an earlier attempt in the same session.
+    path = snapshot_download(name, revision=revision, ignore_patterns=["adapter_config.json", "adapter_model.*"],
+                             local_dir=os.path.join("models", f"{name.replace('/', '__')}@{revision}"))
+    stray = [f for f in os.listdir(path) if f.startswith("adapter_")]
+    assert not stray, f"adapter files present in {path}: {stray}"
     tok = AutoTokenizer.from_pretrained(path)
     kw = {"device_map": "auto"}
     if quant == "nf4":
