@@ -71,7 +71,7 @@ positions changes, in question and options.
 | C4 | o\` g\` | U+0060 | Primary |
 | C5 | oʼ gʼ | U+02BC (same character as the official tutuq belgisi) | Primary |
 | C6 | Mixed: C1–C5 drawn per occurrence, seed 2027 | – | Primary |
-| N | C6 normalised to one single form per model: the form among C1–C5 with the highest mean probability of the gold letter on the 100 pilot items (ties go to the earlier form, C1 first). Run and evaluated only on the 454 held-out items | – | Primary (H2) |
+| N | C6 normalised to one single form per model: the form among C1–C5 with the highest mean probability of the gold letter on the 100 pilot items (ties go to the earlier form, C1 first). Run and evaluated only on the 454 held-out items. For a model not in the pilot, the form is chosen from that model's own C1–C5 results on the same 100 pilot items in the full run, before H2 is evaluated on the remaining 454 | – | Primary (H2) |
 | NF | C1 text plus k double spaces at random word boundaries (k = number of oʻ/gʻ in the item), seed 2027 | – | Control |
 | C7 | Ö ö, Ğ ğ | U+00D6/F6, U+011E/1F | Secondary |
 | C8 | Ö, Ğ, Ş, Ç | see §3 | Exploratory |
@@ -133,7 +133,8 @@ Chain-of-thought is excluded, because sampling makes it nondeterministic and it 
 - **Flip rate** vs C1: harmful (correct→wrong) and helpful (wrong→correct) counted separately.
 - **Confidence shift:** change in the probability of the gold option vs C1 (mean absolute and signed).
 - **Accuracy** per condition, model and subject; 95% bootstrap intervals (10,000 resamples of items).
-- **Tests:** McNemar (C2–C6 vs C1, C7 vs C1, N vs C6, each condition vs NF), with Holm correction within each model.
+- **Tests:** McNemar (C2–C6 vs C1, C7 vs C1, each condition vs NF), with Holm correction within each model. N vs C6
+  (H2) is a separate family, below.
 - **Tokenization:** tokens per item per condition; extra tokens vs C1; tokens per affected word.
 - **Tokenization change** of an item under condition c, relative to C1, computed per field (question and each
   option, tokenized without the chat template) and summed over fields:
@@ -151,7 +152,9 @@ Chain-of-thought is excluded, because sampling makes it nondeterministic and it 
   coefficient. Expected for Qwen2.5-7B: its C2 and C5 leave count and boundaries unchanged on ≥ 99 of 100 pilot
   items and change only token identity, so Qwen's apostrophe conditions test whether answers move when count and
   boundaries stay fixed.
-- **H2 (N vs C6):** only on the 454 held-out items. Exact McNemar test N vs C6 (Holm within model); accuracy
+- **H2 (N vs C6):** only on the 454 held-out items. Exact McNemar test N vs C6, one test per primary model (§6) in the full run. These tests
+  form one Holm family **across models** (m = 2 if only the two open models run, up to 4 with the gated models;
+  size-series models are reported without a test). They are not part of the per-model family; accuracy
   difference acc(N) − acc(C6) with paired bootstrap 95% CI; recovery R = (acc(N) − acc(C6)) / (acc(C1) − acc(C6)),
   reported only if the bootstrap CI of acc(C1) − acc(C6) excludes 0. "Most of the loss" = R ≥ 0.5 and McNemar
   significant after Holm. If N's form is C1, N's text equals C1 and R = 1 by construction, so only the McNemar test
@@ -190,8 +193,11 @@ only.)
 - T3: every item has exactly 4 options and a parseable gold letter.
 - T4: measured speed projects the full TUMLU run (700 items × 10 conditions) at no more than 3 hours per 7–9B model.
 
-**Validity gate:** V1: at least one pilot model reaches a balanced accuracy ≥ 40% on C1. A model below 35% is reported
-as exploratory only. Balanced accuracy = mean over the four gold letters of the share of that letter's items answered
+**Validity gate:** V1: at least one pilot model reaches a balanced accuracy ≥ 40% on C1. Each model is classified by
+its C1 balanced accuracy (point estimate, unrounded): **≥ 40%: passes V1**, analysed as primary. **≥ 35% and < 40%:
+does not pass V1 by itself**, but is analysed as primary and counts toward the effect criterion, provided at least one
+model passes V1. **< 35%: exploratory**: reported, but excluded from the effect criterion and from all hypothesis
+tests. Balanced accuracy = mean over the four gold letters of the share of that letter's items answered
 correctly. Any strategy that ignores the question (always one letter, or random) scores 25%, whatever the answer
 distribution; plain accuracy would not, because 49 of the 100 pilot items have gold answer B. Reported with it: class
 counts (pilot: A 21, B 49, C 11, D 19), per-letter recall with Wilson 95% intervals, the confusion matrix, a 95%
