@@ -1,19 +1,24 @@
-# Experimental protocol (v1.0)
+# Experimental protocol (v1.1)
 
-Last updated: 2026-12-13. Status: protocol fixed; experiment **not started**. Decision records: `decisions.md`.
+Last updated: 2026-12-13. Status: v1.1 = v1.0 plus the four pilot-preparation amendments of 13 Dec 2026
+(§2, §4, §8, §9, §10; see `decisions.md`); experiment **not started**. Decision records: `decisions.md`.
 Reference IDs [R#] are in `literature/references.md`.
 
 ## 1. Research question
 
 When only the character used in Uzbek oʻ and gʻ changes, does a large language model change which answer it
-chooses on the same multiple-choice question? Does the size of the change follow the extra tokens each spelling
-creates? As a secondary condition: does writing these letters as the officially adopted Ö and Ğ change answers?
+chooses on the same multiple-choice question? Is the size of the change associated with how much
+each spelling changes the model's tokenization? As a secondary condition: does writing these letters as the officially adopted Ö and Ğ change answers?
 
 ## 2. Hypotheses (pre-specified)
 
-- **H1.** Within each model, apostrophe variants that its tokenizer splits into more tokens give more answer flips
-  and lower accuracy than C1, beyond the noise floor (NF).
-- **H2.** Normalising mixed spelling (C6) to one form (N) recovers most of the C6 loss.
+- **H1.** Within each model, items and apostrophe variants (C2–C6) with a larger tokenization change relative to C1
+  (§8) show more answer flips and larger confidence shifts than those with a smaller change. This is a test of
+  association, not of cause: spelling, token count, token boundaries and token identity change together.
+  (Amended 13 Dec 2026. v1.0 said "more tokens", but in both pilot models no apostrophe variant adds tokens
+  relative to C1, so the hypothesis now uses the size of the change, not its direction.)
+- **H2.** Normalising mixed spelling (C6) to one form (N) recovers most of the C6 loss. Tested only on the 454
+  TUMLU-mini items with oʻ/gʻ that are not pilot items (§8).
 - **H3 (secondary).** Ö/Ğ (C7) lowers accuracy more than any apostrophe variant, because all selected models were
   released before the October 2026 alphabet law [R15], so these spellings are rare in their training data.
 
@@ -66,7 +71,7 @@ positions changes, in question and options.
 | C4 | o\` g\` | U+0060 | Primary |
 | C5 | oʼ gʼ | U+02BC (same character as the official tutuq belgisi) | Primary |
 | C6 | Mixed: C1–C5 drawn per occurrence, seed 2027 | – | Primary |
-| N | C6 normalised to the model's best single form, chosen on the pilot items only | – | Primary (H2) |
+| N | C6 normalised to one single form per model: the form among C1–C5 with the highest mean probability of the gold letter on the 100 pilot items (ties go to the earlier form, C1 first). Run and evaluated only on the 454 held-out items | – | Primary (H2) |
 | NF | C1 text plus k double spaces at random word boundaries (k = number of oʻ/gʻ in the item), seed 2027 | – | Control |
 | C7 | Ö ö, Ğ ğ | U+00D6/F6, U+011E/1F | Secondary |
 | C8 | Ö, Ğ, Ş, Ç | see §3 | Exploratory |
@@ -130,8 +135,30 @@ Chain-of-thought is excluded, because sampling makes it nondeterministic and it 
 - **Accuracy** per condition, model and subject; 95% bootstrap intervals (10,000 resamples of items).
 - **Tests:** McNemar (C2–C6 vs C1, C7 vs C1, N vs C6, each condition vs NF), with Holm correction within each model.
 - **Tokenization:** tokens per item per condition; extra tokens vs C1; tokens per affected word.
-- **Key test (H1):** per model, logistic regression of flip (vs C1) on extra tokens, number of oʻ/gʻ, and subject.
-  Poster version: Spearman correlation of extra tokens with absolute confidence shift.
+- **Tokenization change** of an item under condition c, relative to C1, computed per field (question and each
+  option, tokenized without the chat template) and summed over fields:
+  - Δn = tokens(c) − tokens(C1), and |Δn| (token count);
+  - boundary change b = number of token-end positions present in one tokenization but not the other, after mapping
+    the positions of c into C1 character coordinates (token boundaries; byte tokens inside one character share
+    the character's end, so they do not count as extra boundaries);
+  - identity change d = edit distance between the two token-id sequences (descriptive only; it registers a
+    different token in the same place, which Δn and b miss).
+- **Key test (H1):** per model, on records (item × condition) for C2–C6 and items with oʻ/gʻ: logistic regression
+  of flip (vs C1) on b and |Δn|, with number of oʻ/gʻ and subject as covariates; 95% confidence intervals by
+  bootstrap over items (all conditions of an item resampled together, 10,000 resamples, seed 2027). Reported as
+  association only. Also Spearman ρ of b and of |Δn| with flip and with absolute confidence shift, same bootstrap.
+  A model whose b or |Δn| barely varies across C2–C6 cannot test that part of H1; this is reported instead of a
+  coefficient. Expected for Qwen2.5-7B: its C2 and C5 leave count and boundaries unchanged on ≥ 99 of 100 pilot
+  items and change only token identity, so Qwen's apostrophe conditions test whether answers move when count and
+  boundaries stay fixed.
+- **H2 (N vs C6):** only on the 454 held-out items. Exact McNemar test N vs C6 (Holm within model); accuracy
+  difference acc(N) − acc(C6) with paired bootstrap 95% CI; recovery R = (acc(N) − acc(C6)) / (acc(C1) − acc(C6)),
+  reported only if the bootstrap CI of acc(C1) − acc(C6) excludes 0. "Most of the loss" = R ≥ 0.5 and McNemar
+  significant after Holm. If N's form is C1, N's text equals C1 and R = 1 by construction, so only the McNemar test
+  is informative. Pilot data are not used as evidence for H2.
+- **NF comparisons:** the primary analysis uses only items where NF placed all k double spaces (NF-complete); the
+  secondary analysis uses all items with the number of spaces actually placed. Both are reported. In TUMLU-mini the
+  non-complete items are 516, 618 and 622. Comparisons that do not involve NF use all items.
 - Items without oʻ/gʻ (146 in TUMLU-mini) are excluded from effect estimates and used as a check (must not change).
 
 ## 9. Controls
@@ -143,7 +170,8 @@ Chain-of-thought is excluded, because sampling makes it nondeterministic and it 
 4. **Determinism:** run C1 twice per model; outputs must be identical.
 5. **Noise floor (NF):** k double spaces at random word boundaries. This is a meaning-neutral, non-orthographic change
    that also adds tokens. It shows how much any small surface change moves answers. An apostrophe effect counts only
-   if it exceeds NF.
+   if it exceeds NF. If an item has fewer eligible spaces than k, NF places as many as possible and the item is
+   left out of the primary NF comparisons (§8); it is never given spaces at other kinds of positions.
 6. Pinned dataset and model commits; library versions recorded in the run log.
 7. A native speaker checks 30 random C7 items (and C8, if run).
 
@@ -151,9 +179,9 @@ Chain-of-thought is excluded, because sampling makes it nondeterministic and it 
 
 **Pilot:** 100 TUMLU-mini test items containing oʻ/gʻ, stratified about 14 or 15 per subject (seed 2027).
 Models: Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct-Uz (both open, so the pilot is not blocked by gated access).
-Conditions: C1, C2, C3, C4, C5, C6, C7, NF, plus a repeat of C1. (C4 and C5 added 13 Dec 2026 so that N can be
-chosen on the pilot items; N = the single form C1–C5 with the highest pilot accuracy, ties to C1. The effect criterion
-still uses C2, C3 and C6 only.)
+Conditions: C1, C2, C3, C4, C5, C6, C7, NF, plus a repeat of C1. (C4 and C5 added 13 Dec 2026 so that N's form can
+be chosen on the pilot items, §4. The pilot reports no N-vs-C6 result. The effect criterion still uses C2, C3 and C6
+only.)
 
 **Technical gates** (all must pass; one fix attempt allowed):
 
@@ -162,13 +190,21 @@ still uses C2, C3 and C6 only.)
 - T3: every item has exactly 4 options and a parseable gold letter.
 - T4: measured speed projects the full TUMLU run (700 items × 10 conditions) at no more than 3 hours per 7–9B model.
 
-**Validity gate:** V1: at least one pilot model scores ≥ 40% on C1 (chance is 25%). A model below 35% is reported as
-exploratory only.
+**Validity gate:** V1: at least one pilot model reaches a balanced accuracy ≥ 40% on C1. A model below 35% is reported
+as exploratory only. Balanced accuracy = mean over the four gold letters of the share of that letter's items answered
+correctly. Any strategy that ignores the question (always one letter, or random) scores 25%, whatever the answer
+distribution; plain accuracy would not, because 49 of the 100 pilot items have gold answer B. Reported with it: class
+counts (pilot: A 21, B 49, C 11, D 19), per-letter recall with Wilson 95% intervals, the confusion matrix, a 95%
+interval for balanced accuracy (bootstrap within each gold letter, 10,000 resamples, seed 2027), plain accuracy and
+the majority baseline (49%). The C recall rests on 11 items and is the least certain part. V1 uses the point
+estimate. (Amended 13 Dec 2026; v1.0 used plain accuracy.)
 
 **Decision (by 18 December 2026):**
 
 - **GO, main framing:** T1–T4 and V1 pass, and in at least one model a primary condition's flip rate exceeds NF's
-  by ≥ 3 percentage points, or its mean absolute confidence shift is ≥ 2× NF's. Run the full protocol.
+  by ≥ 3 percentage points, or its mean absolute confidence shift is ≥ 2× NF's, in the primary analysis
+  (NF-complete items: 98 of the 100 pilot items, without 516 and 622). The secondary analysis on all 100 items
+  is reported next to it but does not decide. Run the full protocol.
 - **GO, null framing:** gates pass but the effect criterion is not met. Still run the full 700 items, because 100 items
   give low power, and frame the study as a robustness test with the null-result plan in §2.
 - **NO-GO:** a technical gate still fails after one fix, or V1 fails for both models. Redesign: switch the primary

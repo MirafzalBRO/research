@@ -98,7 +98,8 @@ def main():
                 "probs": r["probs"], "p_gold": r["probs"][it["gold"]],
                 "letter_mass": r["letter_mass"], "top_token": r["top_token"],
                 "n_item_tokens": P.item_token_count(tok, fields), "n_prompt_tokens": len(ids),
-                "n_sites": len(U.find_sites(it["fields"])), "seconds": dt, **meta,
+                "n_sites": len(U.find_sites(it["fields"])), "seconds": dt,
+                **P.tokenization_change(tok, P.build_condition(it, "C1")[0], fields), **meta,
             })
         print(f"{cond}: done ({len(items)} items)", flush=True)
     log["total_seconds"] = time.time() - t_all

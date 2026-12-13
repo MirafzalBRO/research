@@ -123,6 +123,53 @@ def item_token_count(tok, fields):
     return sum(len(tok.encode(f, add_special_tokens=False)) for f in fields)
 
 
+def _c1_position_map(c1, new):
+    """Map each character position 0..len(new) of a converted field to a position in the C1 field.
+    Unchanged text maps one to one; inside a changed span, position j maps to
+    start_in_C1 + min(j - start_in_new, length_of_C1_span), so inserted spaces (NF) collapse onto
+    the C1 position where they were inserted and o + mark -> single letter (C7) maps to the span edges."""
+    import difflib
+    m = [0] * (len(new) + 1)
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, c1, new, autojunk=False).get_opcodes():
+        for j in range(j1, j2 + 1):
+            m[j] = i1 + (j - j1 if op == "equal" else min(j - j1, i2 - i1))
+    return m
+
+
+def _boundaries(tok, text):
+    """Character positions where a token ends (byte tokens inside one character share an end)."""
+    enc = tok(text, add_special_tokens=False, return_offsets_mapping=True)
+    return {end for _, end in enc["offset_mapping"]}
+
+
+def _edit_distance(x, y):
+    prev = list(range(len(y) + 1))
+    for i, a in enumerate(x, 1):
+        cur = [i]
+        for j, b in enumerate(y, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a != b)))
+        prev = cur
+    return prev[-1]
+
+
+def tokenization_change(tok, c1_fields, new_fields):
+    """Tokenization change of a converted item relative to C1, summed over question and options.
+    dn             = tokens(condition) - tokens(C1)   (signed count change)
+    boundary_change = size of the symmetric difference between the sets of token-end positions,
+                      with the condition's positions mapped into C1 character coordinates.
+    id_change      = edit distance between the token-id sequences (descriptive; catches a different
+                      token in the same place, which the other two miss).
+    All are 0 for an unchanged item."""
+    dn = bc = ed = 0
+    for a, b in zip(c1_fields, new_fields):
+        ta, tb = tok.encode(a, add_special_tokens=False), tok.encode(b, add_special_tokens=False)
+        dn += len(tb) - len(ta)
+        ed += _edit_distance(ta, tb)
+        m = _c1_position_map(a, b)
+        bc += len(_boundaries(tok, a) ^ {m[e] for e in _boundaries(tok, b)})
+    return {"dn": dn, "boundary_change": bc, "id_change": ed}
+
+
 def score(model, tok, ids, letter_ids):
     """One forward pass, batch size 1, no padding. Returns probabilities over A-D
     (softmax restricted to the four letter logits), the total probability mass the full

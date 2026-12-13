@@ -43,3 +43,14 @@ def test_noise_floor_adds_exactly_k_spaces():
     assert len(chosen) == 2
     assert sum(map(len, out)) - sum(map(len, c1)) == 2
     assert [x.replace("  ", " ") for x in out] == c1
+
+
+def test_position_map_and_boundaries_unit():
+    import pipeline as P
+    # NF: inserted space maps onto the C1 position where it was inserted
+    m = P._c1_position_map("ab cd", "ab  cd")
+    assert m[3] == 3 and m[4] == 3 and m[6] == 5
+    # C7: "oʻ" (2 chars) -> "ö" (1 char)
+    m = P._c1_position_map("toʻg", "tög")
+    assert m[1] == 1 and m[2] == 3 and m[3] == 4
+    assert P._edit_distance([1, 2, 3], [1, 4, 3]) == 1

@@ -1,8 +1,8 @@
-# Pilot (protocol v1.0, `docs/proposal.md` §10)
+# Pilot (protocol v1.1, `docs/proposal.md` §10)
 
 100 TUMLU-mini Uzbek items × 9 conditions (C1–C7, NF, C1 repeat) × 2 models.
-This folder implements the protocol exactly as written. Places where the protocol is silent or has a problem are
-listed under "Methodological issues"; none of them has been changed in the code without a decision.
+This folder implements the protocol exactly as written. The issues found during preparation are listed under
+"Methodological issues" with the decision taken on each (13 Dec 2026).
 
 ## How to run
 
@@ -39,11 +39,21 @@ the mark after o/g (C1–C6), the oʻ/gʻ letter pair (C7) or the inserted space
 item maps back to the byte-identical C1 text (T1 dry run). There were no failures except the NF shortfall below.
 Unit tests: 5 pass.
 
+**Tokenization change.** `run_pilot.py` stores, for every item and condition, Δn (token count change), b (token
+boundary change in C1 character coordinates) and d (token-id edit distance) relative to C1; definitions in
+`pipeline.tokenization_change` and proposal §8. Pilot means per item:
+
+| | C2 | C3 | C4 | C5 | C6 | C7 | NF |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen Δn / b / d | −0.01 / 0.01 / 4.05 | −0.74 / 1.06 / 4.94 | −0.14 / 0.14 / 4.18 | 0 / 0 / 4.04 | −0.24 / 0.24 / 3.41 | −4.30 / 6.10 / 9.13 | +4.01 / 1.91 / 4.01 |
+| Llama-Uz Δn / b / d | −4.05 / 0.01 / 8.09 | −4.75 / 1.15 / 9.01 | −4.15 / 0.17 / 8.22 | 0 / 0 / 4.04 | −2.79 / 0.27 / 5.98 | −8.79 / 6.45 / 13.55 | +4.01 / 1.91 / 4.01 |
+
 **Double-space control (item 6).** NF turns k single spaces into double spaces, where k is the item's oʻ/gʻ count.
 Positions are drawn per item with a fixed seed from spaces that have non-space characters on both sides, across
 question and options, and the result is checked to differ from C1 by exactly k spaces. Three items have fewer
 eligible spaces than k: 516 (k = 17, 15 possible), 618 (k = 2, 0 possible) and 622 (k = 1, 0 possible).
-516 and 622 are in the pilot. They are kept with the number of spaces actually added, and `log_*.json` lists them.
+516 and 622 are in the pilot. They are left out of the primary NF comparisons (98 items) and kept in the secondary
+analysis with the spaces actually added; both are reported, and `log_*.json` lists them.
 The 159 double spaces already in the source are left untouched in every condition.
 
 **Models and tokenizers (item 3).**
@@ -83,7 +93,8 @@ identical (largest probability difference 0.0) and `analyze.py` ran through. Tho
 - delta(c) = flip rate(c) − flip rate(NF), in percentage points.
 
 The effect criterion is met if delta(c) ≥ 3 points, or MACS(c) ≥ 2 × MACS(NF), for at least one c in at least one
-model that passes V1 (MACS = mean confidence shift over the 100 items). With 100 items, 3 points means 3 more
+model that is not exploratory (MACS = mean confidence shift). The decision uses the 98 NF-complete items; the same
+numbers on all 100 items are reported as the secondary analysis. With 100 items, 3 points means 3 more
 flipped questions than the meaningless double-space edit. It is a practical-relevance screen, not a significance
 test: a 3-point difference in flip rates on 100 items is not statistically reliable, and the pilot is not meant to
 be. It only decides how the full study is framed. Both GO outcomes run all 700 items, so a wrong call at the pilot
@@ -91,26 +102,33 @@ changes the framing, not whether the data are collected. A smaller threshold wou
 variation expected from any surface change; a much larger one would treat a 5% flip rate, which matters for
 exam-style use, as no effect.
 
-## Methodological issues found before the run
+## Methodological issues found before the run, and decisions (13 Dec 2026)
 
-1. **V1 can be passed by always answering B.** 49 of the 100 pilot items (346/700 overall) have gold answer B,
-   so a model that always says B scores 49%, above the 40% gate. `analyze.py` reports the majority baseline and
-   each model's answer distribution next to V1 but applies V1 as written (decided 13 Dec).
-2. **N needed C4 and C5.** Decided 13 Dec: C4 and C5 are now pilot conditions. N is the single form (C1–C5) with
-   the highest pilot accuracy, ties to C1 (our reading of "best"). The effect criterion still uses C2, C3, C6 only.
-3. **NF shortfall** on items 516 and 622 (above).
-4. **2 × MACS(NF) has no floor.** If NF barely moves probabilities, a tiny MACS can pass the 2× rule.
-   Not changed; both MACS values are reported so the reader can judge.
-5. **Several chances to pass.** 3 conditions × 2 models give 6 chances to meet the criterion. Accepted because the
-   decision only chooses the framing.
-6. **"Identical" in T2** is taken as the same letter on every item and probabilities within 0.001, because 4-bit
-   GPU kernels are not always bit-for-bit repeatable. Any difference is reported.
-7. **No gate on letter mass.** If a model puts little probability on A–D, the restricted softmax still produces an
-   answer. Reported as a diagnostic only.
-8. **C1 is not the cheapest form for every model** (Llama, above), and Qwen shows almost no token variation
-   between apostrophe forms, which limits the token-overhead analysis (H1) for Qwen.
+1. **V1 could be passed by always answering B** (49 of 100 pilot items are B). Decided: V1 uses balanced accuracy
+   (chance 25% for any question-ignoring strategy), reported with class counts, per-letter Wilson intervals, the
+   confusion matrix and a stratified bootstrap interval. The C recall rests on 11 items.
+2. **N needed C4 and C5, and selection must not leak into evaluation.** Decided: C4 and C5 are pilot conditions;
+   N's form = the C1–C5 form with the highest mean p_gold on the 100 pilot items (ties to C1). H2 is tested only on
+   the 454 held-out items. The pilot reports no N-vs-C6 result. The differences in mean p_gold between forms may
+   be small, so the chosen form can be close to arbitrary; that does not bias the held-out test.
+3. **NF shortfall** on items 516 and 622. Decided: primary NF comparisons without them, secondary with them.
+4. **2 × MACS(NF) has no floor.** Not changed; both MACS values are reported.
+5. **Several chances to pass.** 3 conditions × 2 models. Accepted because the decision only chooses the framing.
+6. **"Identical" in T2** = the same letter on every item and probabilities within 0.001 (4-bit GPU kernels are not
+   always bit-for-bit repeatable). Any difference is reported.
+7. **No gate on letter mass.** Reported as a diagnostic only.
+8. **H1 direction and Qwen's token counts.** No apostrophe variant adds tokens relative to C1 in either model. In
+   Llama-Uz the official ʻ is 2 byte-tokens, so other marks remove tokens; in Qwen C2 and C5 change only token
+   identity. Decided: H1 uses the size of the tokenization change (count, boundaries) and is tested as an
+   association; Qwen's apostrophe conditions show whether answers move when count and boundaries stay fixed.
+   The pilot reports these associations descriptively only.
 9. **Data quality.** Some TUMLU items contain Cyrillic lookalike letters (а, с, о) inside Latin words. They are
    the same in every condition and are not corrected.
+
+**Validation run (not pilot data).** The amended pipeline was run end to end on CPU with Qwen2.5-0.5B-Instruct
+(100 items, 9 conditions, 7 minutes). Repeat run identical; NF shortfalls logged for 516 and 622; analysis ran
+through. That small model shows why fix 1 matters: plain accuracy 45%, balanced accuracy 32%, because it mostly
+answers B and never answers A correctly.
 
 ## Belebele: native-speaker tutuq annotation (item 2)
 
