@@ -1,0 +1,19 @@
+# Secrets
+.env
+*.env
+secrets/
+*credentials*.json
+*token*.txt
+
+# Data and model outputs (store large files outside git)
+data/raw/
+data/cache/
+*.parquet
+*.safetensors
+*.bin
+
+# Python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
