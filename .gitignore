@@ -17,3 +17,6 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .venv/
+
+# Downloaded model folders (run_pilot.py)
+experiments/pilot/models/
