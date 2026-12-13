@@ -22,8 +22,14 @@ def load_model(name, revision, quant):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    tok = AutoTokenizer.from_pretrained(name, revision=revision)
-    kw = {"revision": revision, "device_map": "auto"}
+    from huggingface_hub import snapshot_download
+
+    # Download the pinned revision without any LoRA adapter files. Some repositories (e.g.
+    # behbudiy/Llama-3.1-8B-Instruct-Uz) ship full merged weights plus a leftover adapter_config.json;
+    # with peft installed, transformers would then try to load the adapter's gated base model instead.
+    path = snapshot_download(name, revision=revision, ignore_patterns=["adapter_config.json", "adapter_model.*"])
+    tok = AutoTokenizer.from_pretrained(path)
+    kw = {"device_map": "auto"}
     if quant == "nf4":
         from transformers import BitsAndBytesConfig
 
@@ -33,7 +39,7 @@ def load_model(name, revision, quant):
         kw["dtype"] = torch.float16
     else:  # fp32, CPU validation only
         kw["dtype"] = torch.float32
-    model = AutoModelForCausalLM.from_pretrained(name, **kw)
+    model = AutoModelForCausalLM.from_pretrained(path, **kw)
     model.eval()
     return model, tok
 
