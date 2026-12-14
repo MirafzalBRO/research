@@ -132,18 +132,20 @@ answers B and never answers A correctly.
 
 ## Belebele: native-speaker tutuq annotation (item 2)
 
+Materials and step-by-step instructions: `experiments/annotation/README.md`.
+
 Belebele `uzn_Latn` writes both oʻ/gʻ and the tutuq belgisi mostly as ASCII ' (9,243 times after o/g), so the
 code cannot tell `o'zbek` (oʻ) from a word such as `mo'tabar` (tutuq after o). Before Belebele is used:
 
 1. **Extract.** List every distinct word type in the 900 passages, questions and answers that contains o/g
    followed by ' ‘ ’ ʻ ʼ or `, with its frequency and one example sentence. Lower-case, keep the original spelling.
 2. **Label independently.** Two native Uzbek speakers from the team label each mark in each word as
-   `OG` (part of oʻ/gʻ) or `TUTUQ`, or `UNSURE`, without discussing. They may use the official spelling dictionary
+   `OG` (part of oʻ/gʻ), `TUTUQ`, `QUOTE` (punctuation, added 14 Dec) or `UNSURE`, without discussing. They may use the official spelling dictionary
    (imlo lugʻati) and write the dictionary form next to doubtful words.
 3. **Agreement.** Compute percent agreement and Cohen's kappa on the word types. Report both.
 4. **Adjudicate.** Disagreements and `UNSURE` labels are settled by discussion with a third person (a teacher if
    available); record the reason for each.
-5. **Output.** `data/belebele_tutuq_exceptions.csv` with word, position of the mark, label, both annotators' labels
+5. **Output.** `experiments/annotation/belebele_tutuq_exceptions.csv` with word, position of the mark, label, both annotators' labels
    and the final reason. The converter treats every o/g + mark as oʻ/gʻ except the listed positions.
 6. **Spot-check.** After conversion, the annotators read 30 random converted passages and count errors.
 
