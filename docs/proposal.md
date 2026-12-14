@@ -1,7 +1,8 @@
-# Experimental protocol (v1.1)
+# Experimental protocol (v2.0)
 
-Last updated: 2026-12-13. Status: v1.1 = v1.0 plus the four pilot-preparation amendments of 13 Dec 2026
-(§2, §4, §8, §9, §10; see `decisions.md`); experiment **not started**. Decision records: `decisions.md`.
+Last updated: 2026-12-14. Status: v1.1 (§1–§11) governed the TUMLU pilot, which ended in NO-GO (14 Dec 2026,
+`experiments/pilot/RESULTS.md`). §12 (v2.0) is the redesign that §10 prescribes and now governs the main study; it
+was written before any Belebele data were run. Where §12 differs from §1–§11, §12 applies. Decision records: `decisions.md`.
 Reference IDs [R#] are in `literature/references.md`.
 
 ## 1. Research question
@@ -220,3 +221,61 @@ estimate. (Amended 13 Dec 2026; v1.0 used plain accuracy.)
 
 Pilot 15–17 Dec; decision 18 Dec; full run 19–24 Dec; analysis 25–28 Dec; write-up and English abstract
 29 Dec – 2 Jan; submit by 3 Jan 2027.
+
+## 12. Main study after the pilot NO-GO (v2.0, Belebele with Qwen2.5-7B)
+
+Written 14 Dec 2026, before any Belebele inference. Gulbahor approved the redesign and asked Claude to finish the
+research without further input; the choices below were therefore made by Claude and are recorded as such in
+`decisions.md`. Everything not mentioned here stays as in §1–§11.
+
+**12.1 Data.** Belebele `uzn_Latn` (§5): all 900 questions; fields = passage, question, 4 answers; gold =
+`correct_answer_num` (1–4 → A–D; 206/251/246/197). Item id = line number in the pinned file (0–899).
+488 distinct passages; 1–2 questions share a passage, so passages are the unit of resampling (12.6).
+
+**12.2 Separating oʻ/gʻ from other apostrophes — deviation.** §5 required a native-speaker word list. No native
+annotation was done (`experiments/annotation/` keeps the materials for a later check). Instead, every site (o/g +
+apostrophe, 1,695 word-position pairs, 9,271 occurrences) is labelled **by machine**:
+(a) look-up in an independent corpus that distinguishes the characters, Uzbek Wikipedia
+(`wikimedia/wikipedia` 20231101.uz, commit b04c8d1c; 3.67 million o/g + ʻ/‘ versus 16,856 o/g + ʼ/’); a site is OG
+if the corpus spells that word with ʻ/‘ at that position more often than with ʼ/’;
+(b) sites not in the corpus (86) and sites flagged by simple checks (capital letter after the mark, or a
+foreign stem + suffix) were reviewed by Claude (an AI model, not a native speaker).
+Result: 4 sites (8 occurrences) are not oʻ/gʻ — apostrophes in names (O'Shannessi, O'Flynn) and suffix separators
+(Buffalo'dan, Radio'da) — and are never changed; all other sites are oʻ/gʻ. These are machine labels, reported as
+such, with an error-impact bound in the results (12.7).
+
+**12.3 Conditions.** The labelled source is first written in C1 form (every oʻ/gʻ site → U+02BB); exception sites
+and all other apostrophes (978 ASCII ' and 4 ʼ after other letters, mostly tutuq) are left exactly as in the file.
+C1–C7, NF and N are then built as in §4 from this C1 text (C6 and NF seeded per item id). Belebele's own spelling is
+essentially C3. C8 is not run. The repeat of C1 (T2) is run on the selection items (12.5).
+
+**12.4 Prompt and scoring.** As §7, with the passage: "The following is a passage in Uzbek, followed by a
+multiple-choice question about it. Answer with the letter of the correct option only." then `Passage:`, `Question:`,
+`A.`–`D.` and `Answer:`. Same chat template, single forward pass, softmax over A–D. Model: Qwen2.5-7B-Instruct
+(pinned, NF4) only. Llama-3.1-8B-Instruct-Uz is not run (§10 NO-GO rule names Qwen only).
+
+**12.5 Selection and evaluation split (for N).** Passages are shuffled with seed "2027-select" and taken in order
+until at least 100 questions are covered; those questions form the selection set, the rest the evaluation set.
+N's form = the C1–C5 form with the highest mean p_gold on the selection set (ties to the earlier form). N's text is
+identical to that form's text, so N needs no extra inference. H2 is tested on the evaluation set only.
+
+**12.6 Gates and analysis.**
+- T1–T3 as §10 (T1 on all 900 items); T2 on the selection set; T4 not applicable (single run).
+- V1: balanced accuracy on C1 over all 900 items ≥ 40% (bands as §10). If V1 fails, all results are reported as
+  descriptive only and no hypothesis is declared supported.
+- All §8 measures, with 95% confidence intervals by **passage-cluster bootstrap** (10,000 resamples, seed 2027),
+  because questions on the same passage are not independent; McNemar tests as §8 (Holm within the model), noting
+  that they ignore the clustering. Primary NF comparisons use NF-complete items (§8).
+- H1: logistic regression of flip on boundary change b and |Δn| with number of sites as covariate (no subject in
+  Belebele), cluster-bootstrap CIs; Spearman ρ as §8.
+- H2: as §8 on the evaluation set (Holm family m = 1).
+- H3: C7 accuracy change vs C1 compared with the largest apostrophe-variant change; supported only if C7's drop is
+  significant (McNemar, Holm) and the cluster-bootstrap CI of (drop C7 − largest apostrophe drop) excludes 0.
+- Null-result plan as §2.
+
+**12.7 Robustness to the machine labels.** Report how many occurrences each label decision touches, and recompute
+the main estimates without the questions whose passage, question or answers contain an exception site, to show the
+conclusions do not hinge on those labels. If native-speaker labels become available later, compare them with the machine labels.
+
+**12.8 Reporting the pilot.** The TUMLU pilot (100 items, Qwen and Llama-Uz) is reported in full as a
+preliminary study whose pre-registered gate failed; its numbers are not pooled with Belebele.

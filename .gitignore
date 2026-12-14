@@ -20,3 +20,4 @@ __pycache__/
 
 # Downloaded model folders (run_pilot.py)
 experiments/pilot/models/
+experiments/belebele/models/

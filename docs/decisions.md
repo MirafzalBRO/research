@@ -22,6 +22,9 @@
 | 2026-12-13 | Protocol v1.1: N's form chosen on the 100 pilot items by mean p_gold; H2 tested only on the 454 held-out items; pilot gives no H2 evidence | Prevents selection leaking into evaluation |
 | 2026-12-13 | Protocol v1.1: items where NF cannot place all k spaces (516, 618, 622) are left out of primary NF comparisons and kept in a secondary analysis | Item 622's NF equals C1 and can never flip, which would lower the noise floor |
 | 2026-12-13 | Protocol v1.1: H1 restated as association between size of tokenization change (count Δn, boundary change b; identity d descriptive) and answer change; no causal claims | No apostrophe variant adds tokens vs C1 in either pilot model; Qwen's C2/C5 change token identity only |
+| 2026-12-14 | Gulbahor approves the Belebele redesign and asks Claude to finish the research without further input | Recorded so that every later choice below is attributable |
+| 2026-12-14 | (Claude) Protocol v2.0 = §12, written before any Belebele inference: Qwen2.5-7B only, all 900 questions, passage-level selection split for N, passage-cluster bootstrap CIs, V1 on all 900 | §10 NO-GO rule; questions sharing a passage are not independent |
+| 2026-12-14 | (Claude) **Deviation:** apostrophe sites labelled by machine (Uzbek Wikipedia spelling + AI review) instead of native speakers; 4 sites (8 occurrences) are not oʻ/gʻ | Team asked for no further involvement; labels are reported as machine-made with a robustness check (§12.7). Native-speaker sheets remain in `experiments/annotation/` |
 | 2026-12-14 | Pilot run 3 (code e66585f): **NO-GO** by the pre-registered rule | V1 failed for both models (balanced accuracy Qwen 39.2%, Llama-Uz 27.2%); see `experiments/pilot/RESULTS.md` |
 | 2026-12-13 | Pilot code ready (`experiments/pilot/`); team runs it in Colab on a T4 | Container has no GPU |
 
@@ -33,4 +36,4 @@
 4. **Ş/Ç code points:** confirm cedilla forms (U+015E/U+00C7) by copying from the official law text before C8.
 5. **Uzbek-tuned model card:** training data and script not yet verified.
 6. **Repository licence:** not chosen.
-7. **After NO-GO:** protocol §10 prescribes Belebele with Qwen2.5-7B only; needs the tutuq annotation first and a team decision before any work starts.
+7. **Belebele run:** code ready (`experiments/belebele/`); needs one Colab run by a team member (GPU).
