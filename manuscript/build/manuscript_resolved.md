@@ -607,10 +607,17 @@ https://doi.org/10.1007/BF01068419
 [24] Liang, K.-Y., Zeger, S. L. (1986). Longitudinal data analysis using generalized linear models. *Biometrika*, 73(1),
 13–22. https://doi.org/10.1093/biomet/73.1.13
 
+## Author contributions
+
+Rustamjonov Mirafzal and the study team chose the topic and the primary focus of the study, approved the protocol and
+its amendments, and ran all model inference on Google Colab. The supervisor's contribution is to be confirmed. The
+detailed division of work between the team and the AI tool is in `docs/AI_USE.md` of the repository.
+
 ## AI tools disclosure
 
-An AI assistant (Claude, Anthropic) was used extensively: for literature search, for writing the experiment and
-analysis code, for the protocol v2.0 decisions taken after the team asked for the study to be completed without further
-input (recorded in `docs/decisions.md`), for labelling apostrophe positions (Section 5), for the post-hoc reanalysis in
-this version, and for drafting and editing this text. The model runs were executed by the author on Google Colab. The
-author is responsible for the content. All code, outputs and decisions are public so that every step can be checked.
+An AI tool (Claude, Anthropic) was used extensively. It searched and verified the literature, wrote the experiment
+and analysis code, drafted the protocol, made the protocol v2.0 design choices after the team delegated them (each
+recorded in `docs/decisions.md`), labelled the apostrophe positions together with a corpus vote (Section 5), carried
+out the statistical analyses including the post-hoc reanalysis, produced the figures, and drafted and edited this text.
+The AI tool is not an author. The author is responsible for the content. All code, raw outputs, decisions and the
+commit history are public so that every step can be checked.
