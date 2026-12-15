@@ -34,3 +34,9 @@ of the Uzbek words in examples, the Russian/Uzbek translations of version 1 (the
 | Raw outputs, results, protocol | `git diff` on `experiments/`, `analysis/`, `docs/proposal.md` | No changes |
 | Credentials and personal data | Scan of the diff and repository for e-mail addresses and API tokens | None found |
 | Repository integrity | `git fsck`; push without force | No errors |
+
+## Sign-off preparation, 15 December 2026
+
+Documentation only (licensing audit, confirmation form, readiness checklist). `make test paper verify`: 14 passed,
+both PDFs built, 73 claims, 0 failures. Manuscript text unchanged by this step. Names, affiliation, supervisor and
+licence statements compared across all publication files: consistent.

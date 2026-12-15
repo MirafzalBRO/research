@@ -40,6 +40,7 @@ AI tool after the team delegated the remaining choices on 14 Dec 2026; see `docs
 | 2026-12-15 | (Claude, at the team's request) AI-use statement consolidated in `docs/AI_USE.md`; author contributions added to the paper; process wording removed from READMEs. No decision record, deviation or result changed | One accurate attribution statement instead of scattered notes |
 | 2026-12-15 | (Claude, at the team's request) CRediT contribution statement written from the records only; items without a record (individual roles, review of the manuscript, supervisor's activities) marked for confirmation | No contribution is attributed without evidence |
 | 2026-12-15 | (Claude, at the team's request) Contribution statements limited to team-level roles; no CRediT role assigned to the supervisor; open personal facts collected in `docs/FINAL_AUTHOR_CONFIRMATION.md` | Records name the team, not individuals, and record no supervisory activity |
+| 2026-12-15 | (Claude, at the team's request) Licensing audit, confirmation form and publication readiness checklist added; licences remain proposals | Licences need the team's approval; no legal claims made |
 
 ## Still open (blockers and checks)
 

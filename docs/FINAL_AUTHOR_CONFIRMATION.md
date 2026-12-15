@@ -1,71 +1,79 @@
 # Final author confirmation
 
-Facts that the repository cannot establish and that must be confirmed in writing before the paper is published.
-Everything else in the contribution and AI statements is based on records (`docs/AI_USE.md`). Evidence examined for
-every item: `docs/decisions.md`, the full commit history, `experiments/*/outputs/` and their `NOTE.md`/`RESULTS.md`,
-`docs/AI_USE.md`, `manuscript/manuscript.md`, `CITATION.cff`, and the team's written instructions to the AI tool
-(13–15 Dec 2026).
+Fill in every **Answer** field, sign and date at the end. Only the named person may answer each section. Everything
+not asked here is already established by the records (see `docs/AI_USE.md`, which lists the evidence examined:
+`docs/decisions.md`, the commit history, the run records in `experiments/*/outputs/`, and the team's written
+instructions of 13–15 Dec 2026).
 
-When an item is answered, record the answer and date below it, update the "Author contributions" section of the paper
-and `docs/AI_USE.md` to match, delete the "Pending confirmation" paragraph from the paper and rebuild (`make paper`).
+Why these questions remain: the records attribute every human action to "the team" or to the project account
+(Gulbahor), never to a named person, and they contain no record of supervision, consent or approval.
 
-## 1. The author's own contributions
+## A. Author's personal contributions (answered by Rustamjonov Mirafzal)
 
-- **Question:** Which of these team contributions did Rustamjonov Mirafzal make personally: choosing the topic and its
-  focus; deciding the two pilot points (C4/C5, balanced accuracy); approving protocol v1.1, the redesign and the code
-  fixes; running the Colab notebooks?
-- **Why unresolved:** the decision log and commit messages record these actions for "the team" or under the name of the
-  project account holder (Gulbahor), never under the author's name. Run records show where and when a run happened, not
-  who started it.
-- **Needed:** for each activity, "done by the author", "done by [name]" or "done jointly".
+For each activity, write **me**, **me with [name]**, **[name]** or **nobody**.
 
-## 2. Other contributors
+| Activity (recorded for the team) | Answer |
+| --- | --- |
+| Chose the research topic | |
+| Set the focus (oʻ/gʻ variants, Ö/Ğ as an extra condition) | |
+| Decided the two pilot points (add C4/C5; balanced accuracy for V1) | |
+| Approved protocol v1.1, the code fixes and the Belebele redesign | |
+| Ran the Colab notebooks (pilot runs 1–3, main run) | |
+| Requested the reanalysis and the final paper | |
 
-- **Question:** Did anyone besides the author take part (another team member, or the project account holder), and
-  should they be named as a co-author or in acknowledgements?
-- **Why unresolved:** the records name no team member other than the author; the account holder's relation to the team
-  is not recorded.
-- **Needed:** names and roles, or "nobody else".
+## B. Additional authors (answered by the author)
 
-## 3. Review and revision of the manuscript
+Should anyone else be an author or be thanked in the acknowledgements (another team member, the project account
+holder, others)?
 
-- **Question:** Did the author read, check or revise the results or the manuscript, and which parts?
-- **Why unresolved:** every commit was made by the AI tool; no human edit or review is recorded.
-- **Needed:** a short description. If yes, the paper will credit Writing – review & editing; if no, it stays unassigned.
+**Answer** (names and roles, or "nobody"):
 
-## 4. Supervisor's role
+## C. Manuscript review and approval (answered by the author)
 
-- **Question:** What did Amanova Zulxumor do (for example advice on the topic, review of the protocol, review of the
-  manuscript, or nothing beyond being named)?
-- **Why unresolved:** the only record is the team's statement of the name and the title "supervisor"; no supervisory
-  activity appears in any decision, commit or run record.
-- **Needed:** the activities, stated or confirmed by the supervisor. Only then can the CRediT role Supervision be
-  assigned.
+1. Did you read and check the results and the paper? Which parts did you change or ask to change?
+   **Answer:**
+2. Do you approve `manuscript/build/manuscript.pdf` (version 2.0, including the AI disclosure and the limitations)
+   for publication as a preprint? **Answer (yes/no):**
 
-## 5. Supervisor's consent
+## D. Supervisor's actual contribution (answered by Amanova Zulxumor)
 
-- **Question:** Does Amanova Zulxumor agree to be named in the paper and repository, in the form used there?
-- **Why unresolved:** no record of consent.
-- **Needed:** yes or no, from the supervisor.
+What did you do for this project? Tick or describe; leave blank what did not happen.
 
-## 6. Author's approval and responsibility
+- [ ] Advice on the topic or research question
+- [ ] Review of the protocol
+- [ ] Review of the results
+- [ ] Review of the manuscript
+- [ ] Other: 
+- [ ] None beyond being named as supervisor
 
-- **Question:** Has the author read version 2.0 of the paper (`manuscript/build/manuscript.pdf`), including the AI
-  disclosure and the limitations, and does the author approve it for publication and accept responsibility for it?
-- **Why unresolved:** no record of the author reading or approving the final text.
-- **Needed:** a dated yes from the author. If the author is under 18, the preprint server may also require consent
-  from a parent or guardian.
+## E. Supervisor's permission to be named (answered by Amanova Zulxumor)
 
-## 7. Licences
+Do you agree to be named as "Supervisor: Amanova Zulxumor" in the paper and the repository?
 
-- **Question:** Does the team accept the proposed licences: MIT for code; CC BY 4.0 for the paper, figures,
-  documentation and model outputs; CC BY-SA 4.0 for files containing Belebele text?
-- **Why unresolved:** proposed on 15 Dec 2026 (`docs/decisions.md`, `LICENSES.md`) and not yet confirmed. The
-  Belebele condition (CC BY-SA) is required by the dataset; the rest is the team's choice.
-- **Needed:** yes, or the licences to use instead.
+**Answer (yes/no, or the wording you prefer):**
 
-## Not authorship items (do not block a preprint)
+## F. Author responsibility and guardian consent
 
-These are research steps that need people or hardware, and are already stated as limitations in the paper:
-native-speaker validation of the apostrophe labels (`experiments/annotation/VALIDATION.md`), replication with further
-models on a GPU, and reading the full Gorgona AI report (the paper cites only its press coverage).
+1. Author: I accept responsibility for the content of the paper. **Answer (yes/no):**
+2. Is the author under 18? **Answer:** If yes, a parent or guardian consents to publication under the author's name:
+   **Name and answer:**
+
+## G. Licensing approval (answered by the author)
+
+Proposal and reasons: `docs/LICENSING_AUDIT.md`. MIT for code; CC BY 4.0 for paper, figures, documentation, outputs
+and results; CC BY-SA 4.0 for the annotation files (required by the dataset).
+
+1. Approve these licences? **Answer (yes, or the licences to use instead):**
+2. Copyright holder line in `LICENSE` ("Rustamjonov Mirafzal"), keep or change? **Answer:**
+
+## Signature
+
+Author: ______________________  Date: __________
+
+Supervisor (sections D–E): ______________________  Date: __________
+
+## After this form is complete
+
+Update "Author contributions" in `manuscript/manuscript.md` and the tables in `docs/AI_USE.md` from sections A–D,
+delete the "Pending confirmation" paragraph, apply any licence change, run `make paper verify test`, and commit. Steps
+for release: `docs/PUBLICATION_READINESS.md`.

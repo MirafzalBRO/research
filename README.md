@@ -25,7 +25,9 @@ supplement: [`manuscript/build/supplement.pdf`](manuscript/build/supplement.pdf)
 | `docs/proposal.md` | Pre-registered protocol (v1.0–v1.1 for the pilot, §12 = v2.0 for the main study). Unchanged since the run |
 | `docs/decisions.md` | Decision log, including every deviation and who made each decision |
 | `docs/AI_USE.md` | Contributions (CRediT audit) and AI-use disclosure |
-| `docs/FINAL_AUTHOR_CONFIRMATION.md` | Facts the author and supervisor must confirm before publication |
+| `docs/FINAL_AUTHOR_CONFIRMATION.md` | Form for the author's and supervisor's confirmations before publication |
+| `docs/LICENSING_AUDIT.md` | Licence of every component and third-party restrictions |
+| `docs/PUBLICATION_READINESS.md` | What is done, what needs human approval, and the release steps |
 | `docs/reanalysis_plan.md` | Post-hoc reanalysis for paper v2.0: what changed and why |
 | `docs/literature/` | Literature review and reference verification records |
 | `experiments/pilot/` | TUMLU-mini pilot (failed its pre-registered validity gate; NO-GO), code, tests, raw outputs of runs 1–3 |
@@ -72,7 +74,8 @@ GPUs or library versions may produce slightly different probabilities.
 
 ## Ethics, licences and citation
 
-No human participants and no personal data. Code: MIT (`LICENSE`). Paper, figures, documentation and model outputs:
+No human participants and no personal data. Licences (proposed, pending the team's approval; see
+`docs/LICENSING_AUDIT.md`): code MIT (`LICENSE`). Paper, figures, documentation and model outputs:
 CC BY 4.0. Files that contain Belebele text (annotation sheets and site lists): CC BY-SA 4.0, as the dataset licence
 requires. Details: `LICENSES.md`. Belebele itself and the model weights are not redistributed. To cite, see
 `CITATION.cff`.

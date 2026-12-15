@@ -9,7 +9,7 @@ authors:
     given-names: "Mirafzal"
     affiliation: "Angren specialized school, Uzbekistan"
 repository-code: "https://github.com/MirafzalBRO/research"
-license: MIT
+license: MIT  # proposed; pending the team's approval (docs/LICENSING_AUDIT.md)
 keywords:
   - Uzbek
   - orthography

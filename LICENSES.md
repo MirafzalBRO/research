@@ -1,6 +1,7 @@
 # Licences in this repository
 
-Proposed on 15 Dec 2026 (see `docs/decisions.md`); the authors must confirm before publication.
+Proposed on 15 Dec 2026 (see `docs/decisions.md`); the authors must confirm before publication. Component-by-component
+audit and third-party restrictions: `docs/LICENSING_AUDIT.md`.
 
 | Material | Licence | Why |
 | --- | --- | --- |
