@@ -49,7 +49,7 @@ materially change answers.
 ## Robustness (§12.7)
 
 Without the 8 questions that contain a machine-labelled exception site (n = 892), every accuracy change and flip rate
-moves by at most 0.1 points.
+moves by at most 0.12 points.
 
 ## Not pooled: the TUMLU pilot
 
