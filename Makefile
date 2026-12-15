@@ -1,7 +1,7 @@
 # Reproduce the reanalysis, figures, tables and the paper (CPU only). See README.md.
 PY ?= python
 
-.PHONY: all inputs reanalysis original paper verify test clean-results
+.PHONY: all inputs reanalysis original paper verify test clean-results translations
 
 all: reanalysis paper verify
 
@@ -20,6 +20,11 @@ reanalysis:
 
 paper:
 	$(PY) manuscript/build.py
+
+translations:
+	$(PY) manuscript/translations/build_translations.py
+	python3 manuscript/translations/check_numbers.py manuscript/build/manuscript_resolved.md manuscript/build/paper_ru_resolved.md manuscript/build/paper_uz_resolved.md
+	python3 manuscript/translations/check_uz.py manuscript/translations/manuscript_uz.md
 
 verify:
 	cd analysis && $(PY) verify_manuscript.py

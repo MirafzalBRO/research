@@ -25,6 +25,8 @@ Post hoc; documented in `docs/reanalysis_plan.md`. No model inference repeated; 
 - **Applied:** signed confirmations of the author, supervisor and parent/guardian (public summary only); supervisor
   credited with Supervision and Writing – review & editing; author's contributions, review, responsibility, licences;
   rights-qualified copyright notice; research-fair PDF built from v2.0 (`manuscript/build/competition.pdf`).
+- **Added:** Russian and Uzbek translations of paper v2.0 (paper and research-fair versions), with number and
+  Uzbek-spelling checks (`manuscript/translations/`).
 - **Added:** paper v2.0 and supplement (Markdown sources, generated tables, five figures, PDF), number verification
   script, README, licences, CITATION.cff, requirements, Makefile, unit tests for the statistics.
 

@@ -7,7 +7,9 @@ Qwen2.5-7B-Instruct on the Uzbek Belebele reading-comprehension benchmark.
 **Paper (version 2.0, preprint, not peer reviewed; release `v2.0.0`):** [`manuscript/manuscript.md`](manuscript/manuscript.md) ·
 PDF: [`manuscript/build/manuscript.pdf`](manuscript/build/manuscript.pdf) ·
 supplement: [`manuscript/build/supplement.pdf`](manuscript/build/supplement.pdf) ·
-research-fair version: [`manuscript/build/competition.pdf`](manuscript/build/competition.pdf)
+research-fair version: [`manuscript/build/competition.pdf`](manuscript/build/competition.pdf) ·
+Russian: [`paper_ru.pdf`](manuscript/build/paper_ru.pdf) · Uzbek: [`paper_uz.pdf`](manuscript/build/paper_uz.pdf)
+(translations of version 2.0; sources in `manuscript/translations/`, build with `make translations`)
 
 ## Main findings (one model, one benchmark)
 
