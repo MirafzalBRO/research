@@ -38,3 +38,7 @@
 5. **Uzbek-tuned model card:** training data and script not yet verified.
 6. **Repository licence:** not chosen.
 7. **Paper:** draft written from the results; the team must add names, read it, and export the PDF by 3 Jan 2027.
+
+## 2026-12-15: Closest prior work found after the experiments (R21)
+
+During a plagiarism and originality check, a web search found R21 (Yoldoshxojayev 2026, public GitHub repository with a paper draft, November 2026). It tests six open models on Belebele uzn_Latn with apostrophe variants, a random mix, the full 2026 alphabet, each half of the reform and Cyrillic, using letter log-probability scoring, McNemar with Holm and a passage-cluster bootstrap. It reports no significant apostrophe effect and a significant 3.1–9.6 point drop for the full new alphabet; for Qwen 2.5 7B, Ö/Ğ alone gave −1.2 points (not significant), consistent with our C7 (+0.6). Our study was designed and run without knowledge of R21 (our searches on 13 Dec did not find it). Decision: the paper drops the claim that no such study exists, cites R21 as the closest prior work, presents our study as an independent replication on one model that adds the double-space control, flip/confidence measures and the tokenization-change test, and notes that our C7 covers only Ö/Ğ, not Ş/Ç. No text was copied from R21.

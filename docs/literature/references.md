@@ -32,6 +32,7 @@ Last updated: 2026-12-13 (second pass).
 | R18 | behbudiy/Llama-3.1-8B-Instruct-Uz (model). | Model, Llama 3.1 licence, ungated; commit a3df2de529 | – | V2 (API metadata only; model card not read) | https://huggingface.co/behbudiy/Llama-3.1-8B-Instruct-Uz |
 | R19 | Qwen/Qwen2.5-7B-Instruct (model), Qwen team, Alibaba. | Model, Apache-2.0; commit a09a35458c702b33eeacc393d103063234e8bc28 | – | V2 (Hugging Face API metadata, tokenizer and chat template inspected) | https://huggingface.co/Qwen/Qwen2.5-7B-Instruct |
 | R20 | Uzbek Wikipedia snapshot, Hugging Face `wikimedia/wikipedia`, config 20231101.uz. | Dataset, CC BY-SA 3.0 / GFDL; commit b04c8d1ceb2f5cd4588862100d08de323dccfbaa | – | V1 for data (all text processed for apostrophe counts) | https://huggingface.co/datasets/wikimedia/wikipedia |
+| R21 | Yoldoshxojayev, B. One Alphabet Reform, Six Spellings: How Uzbekistan's 2026 Latin Alphabet Affects LLM Tokenization, Accuracy and Training. 2026. | Unpublished paper draft with code (GitHub; targets SIGTURK/LoResLM); not peer reviewed | none | V1 (README and paper/content.tex read, 15 Dec 2026) | https://github.com/BilolbekYoldoshxojayev/uzbek-alphabet-llm |
 
 ## To verify before citing in the final paper
 
