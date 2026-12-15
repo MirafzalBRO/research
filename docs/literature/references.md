@@ -30,6 +30,8 @@ Last updated: 2026-12-13 (second pass).
 | R16 | TUMLU-mini dataset, Hugging Face `jafarisbarov/TUMLU-mini`, config `uzbek`. | Dataset, CC BY 4.0; commit 3523de73e1d1d784118d328f40b49d53afd6f334 | – | V1 (API metadata and all 700 test rows inspected) | https://huggingface.co/datasets/jafarisbarov/TUMLU-mini |
 | R17 | Belebele dataset, Hugging Face `facebook/belebele`, config `uzn_Latn` (paper: Bandarkar et al., ACL 2024). | Dataset, CC BY-SA 4.0; commit c8e56b6fb6e58e7000e648ffb8828375ac7c059b | paper venue from search result only (2024.acl-long.44), not opened | V1 for data (900 rows inspected); V3 for paper | https://huggingface.co/datasets/facebook/belebele |
 | R18 | behbudiy/Llama-3.1-8B-Instruct-Uz (model). | Model, Llama 3.1 licence, ungated; commit a3df2de529 | – | V2 (API metadata only; model card not read) | https://huggingface.co/behbudiy/Llama-3.1-8B-Instruct-Uz |
+| R19 | Qwen/Qwen2.5-7B-Instruct (model), Qwen team, Alibaba. | Model, Apache-2.0; commit a09a35458c702b33eeacc393d103063234e8bc28 | – | V2 (Hugging Face API metadata, tokenizer and chat template inspected) | https://huggingface.co/Qwen/Qwen2.5-7B-Instruct |
+| R20 | Uzbek Wikipedia snapshot, Hugging Face `wikimedia/wikipedia`, config 20231101.uz. | Dataset, CC BY-SA 3.0 / GFDL; commit b04c8d1ceb2f5cd4588862100d08de323dccfbaa | – | V1 for data (all text processed for apostrophe counts) | https://huggingface.co/datasets/wikimedia/wikipedia |
 
 ## To verify before citing in the final paper
 
