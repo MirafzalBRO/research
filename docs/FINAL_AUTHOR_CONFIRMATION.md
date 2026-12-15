@@ -43,8 +43,8 @@ Based on the author's confirmation, the following contributions are reported:
 - [x] Review of the protocol
 - [x] Review of the results
 - [x] Review of the manuscript
-- [ ] Other
-- [ ] None beyond being named as supervisor
+- [x] Other
+- [x] None beyond being named as supervisor
 
 *Subject to the supervisor personally verifying these entries.*
 
