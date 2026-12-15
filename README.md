@@ -24,7 +24,7 @@ supplement: [`manuscript/build/supplement.pdf`](manuscript/build/supplement.pdf)
 | --- | --- |
 | `docs/proposal.md` | Pre-registered protocol (v1.0–v1.1 for the pilot, §12 = v2.0 for the main study). Unchanged since the run |
 | `docs/decisions.md` | Decision log, including every deviation and who made each decision |
-| `docs/AI_USE.md` | AI-use disclosure and who did what |
+| `docs/AI_USE.md` | Contributions (CRediT) and AI-use disclosure |
 | `docs/reanalysis_plan.md` | Post-hoc reanalysis for paper v2.0: what changed and why |
 | `docs/literature/` | Literature review and reference verification records |
 | `experiments/pilot/` | TUMLU-mini pilot (failed its pre-registered validity gate; NO-GO), code, tests, raw outputs of runs 1–3 |
@@ -76,7 +76,7 @@ CC BY 4.0. Files that contain Belebele text (annotation sheets and site lists): 
 requires. Details: `LICENSES.md`. Belebele itself and the model weights are not redistributed. To cite, see
 `CITATION.cff`.
 
-## AI use and contributions
+## Contributions and AI use
 
 An AI tool (Claude, Anthropic) wrote the code, carried out the literature search, labelling and analyses, and drafted
 the paper; the team chose the topic, approved the protocol and ran the model inference. Details, by activity:

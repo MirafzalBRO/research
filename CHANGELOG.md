@@ -18,7 +18,8 @@ Post hoc; documented in `docs/reanalysis_plan.md`. No model inference repeated; 
 - **Added:** annotation audit (counts re-derived; machine labels reproduced exactly from Wikipedia) and a stratified
   native-speaker validation kit (not yet used).
 - **Added:** literature verification pass (24 cited references checked; 9 added, preprint status updated).
-- **Added:** single AI-use and contribution statement (`docs/AI_USE.md`); author contributions section in the paper.
+- **Added:** single contribution and AI-use statement (`docs/AI_USE.md`) with an evidence-based CRediT author
+  contribution statement in the paper; unrecorded contributions are marked for confirmation.
 - **Added:** paper v2.0 and supplement (Markdown sources, generated tables, five figures, PDF), number verification
   script, README, licences, CITATION.cff, requirements, Makefile, unit tests for the statistics.
 

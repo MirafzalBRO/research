@@ -609,15 +609,30 @@ https://doi.org/10.1007/BF01068419
 
 ## Author contributions
 
-Rustamjonov Mirafzal and the study team chose the topic and the primary focus of the study, approved the protocol and
-its amendments, and ran all model inference on Google Colab. The supervisor's contribution is to be confirmed. The
-detailed division of work between the team and the AI tool is in `docs/AI_USE.md` of the repository.
+Roles follow the CRediT taxonomy and are limited to activities recorded in the project's decision log and run records
+(details in `docs/AI_USE.md` of the repository).
+
+**Rustamjonov Mirafzal (author, team captain):** Conceptualization (selection of the research topic and of its primary
+focus on oʻ/gʻ variants, with Ö/Ğ as an added condition); Investigation (execution of the model experiments on Google
+Colab and delivery of the unmodified outputs); Project administration (approval of the protocol, its amendments, the
+redesign after the pilot; request for the final reanalysis).
+
+**Amanova Zulxumor (supervisor):** Supervision (named as supervisor by the team; specific activities to be confirmed).
+
+No human contributor is credited with Software, Data curation, Formal analysis, Visualization or Writing – original
+draft; that work was done with the AI tool described below.
+
+**To confirm before submission.** The records attribute the actions listed for the author to the study team rather
+than to a named person. The author must confirm which were done personally, whether any other team member should be
+named, and any review or revision of the results and manuscript (Writing – review & editing). The supervisor's
+specific activities are not recorded and must be stated by the supervisor.
 
 ## AI tools disclosure
 
-An AI tool (Claude, Anthropic) was used extensively. It searched and verified the literature, wrote the experiment
-and analysis code, drafted the protocol, made the protocol v2.0 design choices after the team delegated them (each
-recorded in `docs/decisions.md`), labelled the apostrophe positions together with a corpus vote (Section 5), carried
-out the statistical analyses including the post-hoc reanalysis, produced the figures, and drafted and edited this text.
-The AI tool is not an author. The author is responsible for the content. All code, raw outputs, decisions and the
-commit history are public so that every step can be checked.
+An AI tool (Claude, Anthropic, used through Claude Code) was used extensively. It prepared the topic shortlist and
+proposed the research question, searched and verified the literature, drafted the protocol, made the protocol v2.0
+design choices after the team delegated them (each recorded in `docs/decisions.md`), wrote the experiment and analysis
+code, labelled the apostrophe positions together with a corpus vote (Section 5), carried out the statistical analyses
+including the post-hoc reanalysis, produced the figures and tables, and drafted and revised this text. The AI tool is
+not an author and cannot take responsibility for the work; the author is responsible for the content. All code, raw
+outputs, decisions and the commit history are public so that every step can be checked.

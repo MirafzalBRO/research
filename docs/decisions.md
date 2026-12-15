@@ -38,6 +38,7 @@ AI tool after the team delegated the remaining choices on 14 Dec 2026; see `docs
 | 2026-12-15 | (Claude) Licences: code MIT; paper, figures, documentation and model outputs CC BY 4.0; files containing Belebele text CC BY-SA 4.0 (`LICENSE`, `LICENSES.md`). **Team to confirm** | Repository had no licence (open item 6); Belebele's CC BY-SA 4.0 requires share-alike for derived text |
 | 2026-12-15 | (Claude) Native-speaker validation prepared (379 site types, `experiments/annotation/VALIDATION.md`), **not performed** | Labels remain machine-made; reported as an outstanding limitation |
 | 2026-12-15 | (Claude, at the team's request) AI-use statement consolidated in `docs/AI_USE.md`; author contributions added to the paper; process wording removed from READMEs. No decision record, deviation or result changed | One accurate attribution statement instead of scattered notes |
+| 2026-12-15 | (Claude, at the team's request) CRediT contribution statement written from the records only; items without a record (individual roles, review of the manuscript, supervisor's activities) marked for confirmation | No contribution is attributed without evidence |
 
 ## Still open (blockers and checks)
 
