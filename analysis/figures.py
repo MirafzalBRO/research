@@ -5,8 +5,8 @@
 Fig. 1  Design and example tokenization of one sentence fragment in each condition
 Fig. 2  Accuracy change vs C1 with 95% and 90% passage-cluster bootstrap CIs and the +/-2-point margin
 Fig. 3  Answer-flip rate vs C1 (95% CI), harmful vs helpful flips, NF control as reference
-Fig. 4  Tokenization change vs answer flips (condition level and question level)
-Fig. 5  Distribution of absolute confidence shifts |p_gold(c) - p_gold(C1)|
+Fig. 5  Tokenization change vs answer flips (condition level and question level)
+Fig. 4  Distribution of absolute confidence shifts |p_gold(c) - p_gold(C1)|
 """
 from __future__ import annotations
 
@@ -166,7 +166,7 @@ def fig4(re, rows, raw):
     b.set_title("(b) Question level (descriptive)", fontsize=8.5, loc="left")
     b.set_ylim(0, 22)
     fig.tight_layout()
-    save(fig, "fig4_tokenization_vs_flips")
+    save(fig, "fig5_tokenization_vs_flips")
 
 
 def fig5(raw):
@@ -184,7 +184,7 @@ def fig5(raw):
     ax.set_xlabel("|p_gold(condition) − p_gold(C1)|  (log scale)")
     ax.set_ylabel("Share of questions with a larger shift")
     ax.legend(frameon=False, fontsize=7.5)
-    save(fig, "fig5_confidence_shift")
+    save(fig, "fig4_confidence_shift")
 
 
 def main():

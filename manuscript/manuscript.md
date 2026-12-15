@@ -297,7 +297,7 @@ as the control did. Its 87 accuracy-relevant flips were almost balanced (41 harm
 unchanged (Figure 3b). Figure 4 shows that Ö/Ğ produces more large confidence shifts than any other condition across
 the whole distribution.
 
-![**Figure 4.** Survival function of the absolute change in the gold-letter probability relative to C1, per condition (log scale). Higher curves mean more and larger confidence shifts.](figures/fig5_confidence_shift.png){width=70%}
+![**Figure 4.** Survival function of the absolute change in the gold-letter probability relative to C1, per condition (log scale). Higher curves mean more and larger confidence shifts.](figures/fig4_confidence_shift.png){width=70%}
 
 ### 9.4 Paired tests
 
@@ -326,7 +326,7 @@ records, C2–C6; passage-cluster bootstrap CIs; Holm over the six correlations,
 
 <!-- TABLE:h1_spearman -->
 
-![**Figure 5.** (a) Flip rate against the mean boundary change per question for each condition. (b) Flip rate of individual question–condition records (C2–C6 pooled) by boundary change, with Wilson 95% CIs; descriptive, does not adjust for question length or clustering.](figures/fig4_tokenization_vs_flips.png){width=100%}
+![**Figure 5.** (a) Flip rate against the mean boundary change per question for each condition. (b) Flip rate of individual question–condition records (C2–C6 pooled) by boundary change, with Wilson 95% CIs; descriptive, does not adjust for question length or clustering.](figures/fig5_tokenization_vs_flips.png){width=100%}
 
 Neither boundary change nor count change predicted which answers changed (Table 5): the pre-registered coefficient for
 *b* was +0.18 log-odds per SD (odds ratio 1.20, 95% CI 0.95–1.47) and for |Δn| −0.07 [−0.33, +0.16]. Recomputing the
