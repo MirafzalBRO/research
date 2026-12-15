@@ -1,79 +1,115 @@
 # Final author confirmation
 
-Fill in every **Answer** field, sign and date at the end. Only the named person may answer each section. Everything
-not asked here is already established by the records (see `docs/AI_USE.md`, which lists the evidence examined:
-`docs/decisions.md`, the commit history, the run records in `experiments/*/outputs/`, and the team's written
-instructions of 13–15 Dec 2026).
+## A. Author's personal contributions
 
-Why these questions remain: the records attribute every human action to "the team" or to the project account
-(Gulbahor), never to a named person, and they contain no record of supervision, consent or approval.
+| Activity | Answer |
+|---|---|
+| Chose the research topic | me |
+| Set the focus (oʻ/gʻ variants, Ö/Ğ as an extra condition) | me |
+| Decided the two pilot points (add C4/C5; balanced accuracy for V1) | me |
+| Approved protocol v1.1, the code fixes and the Belebele redesign | me |
+| Ran the Colab notebooks (pilot runs 1–3, main run) | me |
+| Requested the reanalysis and the final paper | me |
 
-## A. Author's personal contributions (answered by Rustamjonov Mirafzal)
+## B. Additional authors
 
-For each activity, write **me**, **me with [name]**, **[name]** or **nobody**.
+**Answer:**
 
-| Activity (recorded for the team) | Answer |
-| --- | --- |
-| Chose the research topic | |
-| Set the focus (oʻ/gʻ variants, Ö/Ğ as an extra condition) | |
-| Decided the two pilot points (add C4/C5; balanced accuracy for V1) | |
-| Approved protocol v1.1, the code fixes and the Belebele redesign | |
-| Ran the Colab notebooks (pilot runs 1–3, main run) | |
-| Requested the reanalysis and the final paper | |
+Nobody. Rustamjonov Mirafzal is the sole human author. Claude is acknowledged as an AI tool, not an author.
 
-## B. Additional authors (answered by the author)
+## C. Manuscript review and approval
 
-Should anyone else be an author or be thanked in the acknowledgements (another team member, the project account
-holder, others)?
+**1. Did you read and check the results and the paper?**
 
-**Answer** (names and roles, or "nobody"):
+**Answer:**
 
-## C. Manuscript review and approval (answered by the author)
+I reviewed the research design, experimental methodology, main findings, statistical interpretation, limitations and manuscript presentation. I requested corrections to the tokenization interpretation, statistical analysis, explanation of the results, numerical consistency, references, research documentation and AI-use disclosures.
 
-1. Did you read and check the results and the paper? Which parts did you change or ask to change?
-   **Answer:**
-2. Do you approve `manuscript/build/manuscript.pdf` (version 2.0, including the AI disclosure and the limitations)
-   for publication as a preprint? **Answer (yes/no):**
+I also requested improvements to the reproducibility documentation and final publication package. Claude provided substantial assistance with software implementation, statistical analysis, data annotation, figure and table generation, and manuscript drafting and editing. These contributions are disclosed in the AI-use statement.
 
-## D. Supervisor's actual contribution (answered by Amanova Zulxumor)
+I understand the remaining limitations, including the absence of native-speaker validation of the apostrophe annotations and the evaluation of only one model in the main experiment.
 
-What did you do for this project? Tick or describe; leave blank what did not happen.
+**2. Do you approve version 2.0 for preprint publication?**
 
-- [ ] Advice on the topic or research question
-- [ ] Review of the protocol
-- [ ] Review of the results
-- [ ] Review of the manuscript
-- [ ] Other: 
+**Answer: YES**, subject to completion of the required approvals and final publication checks.
+
+## D. Supervisor's actual contribution
+
+**Supervisor: Amanova Zulxumor**
+
+Based on the author's confirmation, the following contributions are reported:
+
+- [x] Advice on the topic or research question
+- [x] Review of the protocol
+- [x] Review of the results
+- [x] Review of the manuscript
+- [ ] Other
 - [ ] None beyond being named as supervisor
 
-## E. Supervisor's permission to be named (answered by Amanova Zulxumor)
+*Subject to the supervisor personally verifying these entries.*
 
-Do you agree to be named as "Supervisor: Amanova Zulxumor" in the paper and the repository?
+## E. Supervisor's permission to be named
 
-**Answer (yes/no, or the wording you prefer):**
+**Answer: YES.**
+
+Amanova Zulxumor agrees to be named as:
+
+"Supervisor: Amanova Zulxumor"
+
+*To be personally confirmed and signed by the supervisor.*
 
 ## F. Author responsibility and guardian consent
 
-1. Author: I accept responsibility for the content of the paper. **Answer (yes/no):**
-2. Is the author under 18? **Answer:** If yes, a parent or guardian consents to publication under the author's name:
-   **Name and answer:**
+**1. Author: Do you accept responsibility for the content of the paper?**
 
-## G. Licensing approval (answered by the author)
+**Answer: YES.**
 
-Proposal and reasons: `docs/LICENSING_AUDIT.md`. MIT for code; CC BY 4.0 for paper, figures, documentation, outputs
-and results; CC BY-SA 4.0 for the annotation files (required by the dataset).
+I accept responsibility for the research as its named author, including the accuracy of the claims, appropriate disclosure of AI assistance, reporting of limitations and integrity of the publication materials.
 
-1. Approve these licences? **Answer (yes, or the licences to use instead):**
-2. Copyright holder line in `LICENSE` ("Rustamjonov Mirafzal"), keep or change? **Answer:**
+**2. Is the author under 18?**
 
-## Signature
+**Answer: YES.**
 
-Author: ______________________  Date: __________
+**Parent/guardian name:** Kamilova Zilola
 
-Supervisor (sections D–E): ______________________  Date: __________
+**Consent: YES.**
 
-## After this form is complete
+The parent/legal guardian consents to publication of the research under Rustamjonov Mirafzal's name.
 
-Update "Author contributions" in `manuscript/manuscript.md` and the tables in `docs/AI_USE.md` from sections A–D,
-delete the "Pending confirmation" paragraph, apply any licence change, run `make paper verify test`, and commit. Steps
-for release: `docs/PUBLICATION_READINESS.md`.
+*To be personally confirmed and signed by the parent or legal guardian.*
+
+## G. Licensing approval
+
+**1. Approve the proposed licences?**
+
+**Answer: YES, subject to confirmation of applicable ownership and third-party permissions.**
+
+- MIT for source code.
+- CC BY 4.0 for the paper, figures, documentation, outputs and results.
+- CC BY-SA 4.0 for annotation files containing adapted Belebele material.
+
+**2. Copyright holder line in LICENSE ("Rustamjonov Mirafzal"), keep or change?**
+
+**Answer: CHANGE.**
+
+Use a rights-qualified copyright statement that does not claim ownership of third-party or AI-generated materials without establishing the relevant rights.
+
+## Signatures
+
+**Author:** Rustamjonov Mirafzal
+
+Signature: ______________________
+
+Date: ______________________
+
+**Supervisor:** Amanova Zulxumor
+
+Signature: ______________________
+
+Date: ______________________
+
+**Parent/guardian:** Kamilova Zilola
+
+Signature: ______________________
+
+Date: ______________________
