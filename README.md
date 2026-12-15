@@ -6,7 +6,8 @@ Qwen2.5-7B-Instruct on the Uzbek Belebele reading-comprehension benchmark.
 
 **Paper (version 2.0, preprint, not peer reviewed):** [`manuscript/manuscript.md`](manuscript/manuscript.md) ·
 PDF: [`manuscript/build/manuscript.pdf`](manuscript/build/manuscript.pdf) ·
-supplement: [`manuscript/build/supplement.pdf`](manuscript/build/supplement.pdf)
+supplement: [`manuscript/build/supplement.pdf`](manuscript/build/supplement.pdf) ·
+research-fair version: [`manuscript/build/competition.pdf`](manuscript/build/competition.pdf)
 
 ## Main findings (one model, one benchmark)
 
@@ -69,13 +70,14 @@ GPUs or library versions may produce slightly different probabilities.
 - Native-speaker validation of the machine-labelled apostrophe positions: **not done**; prepared in
   `experiments/annotation/VALIDATION.md`.
 - Only one model was tested. Replication with other models needs a GPU.
-- Personal confirmations before publication (author's own contributions, supervisor's role and consent, author's
-  approval, licences): `docs/FINAL_AUTHOR_CONFIRMATION.md`.
+- Author's confirmation of contributions, approval and licences: done (`docs/FINAL_AUTHOR_CONFIRMATION.md`). The
+  supervisor's and the guardian's own confirmations and all signatures are still outstanding
+  (`docs/PUBLICATION_READINESS.md`).
 
 ## Ethics, licences and citation
 
-No human participants and no personal data. Licences (proposed, pending the team's approval; see
-`docs/LICENSING_AUDIT.md`): code MIT (`LICENSE`). Paper, figures, documentation and model outputs:
+No human participants and no personal data. Licences (approved by the author; audit in `docs/LICENSING_AUDIT.md`):
+code MIT (`LICENSE`). Paper, figures, documentation and model outputs:
 CC BY 4.0. Files that contain Belebele text (annotation sheets and site lists): CC BY-SA 4.0, as the dataset licence
 requires. Details: `LICENSES.md`. Belebele itself and the model weights are not redistributed. To cite, see
 `CITATION.cff`.
@@ -83,6 +85,6 @@ requires. Details: `LICENSES.md`. Belebele itself and the model weights are not 
 ## Contributions and AI use
 
 An AI tool (Claude, Anthropic) carried out the literature search, drafted the protocol, wrote the code, labelled the
-apostrophe positions, ran the analyses, generated the figures and tables, and drafted the paper. The study team, led by
-the author, chose the topic, made or approved the protocol decisions and ran the model experiments. The AI tool is not
+apostrophe positions, ran the analyses, generated the figures and tables, and drafted the paper. The author chose the topic,
+made or approved the protocol decisions, ran the model experiments and reviewed the results and the paper. The AI tool is not
 an author. Evidence for each role: `docs/AI_USE.md`.

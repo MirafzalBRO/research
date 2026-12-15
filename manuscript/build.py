@@ -2,8 +2,8 @@
 
     python manuscript/build.py            # needs pandoc, Node.js and the playwright npm package
 
-Outputs in manuscript/build/: manuscript.html, manuscript.pdf, supplement.html, supplement.pdf, and the resolved
-Markdown sources (*_resolved.md) that the PDFs were made from.
+Outputs in manuscript/build/: manuscript.pdf, supplement.pdf, competition.pdf (the manuscript with the title block
+required by the research fair), and the resolved Markdown sources (*_resolved.md) that the PDFs were made from.
 """
 from __future__ import annotations
 
@@ -59,14 +59,34 @@ def pdf(src: Path, out: Path):
     js.unlink()
 
 
+COMPETITION_HEAD = """---
+title: "Does the apostrophe matter? Uzbek oʻ/gʻ spelling and the answers of a large language model"
+author:
+  - "Rustamjonov Mirafzal (team captain), 11th grade, Angren specialized school, Uzbekistan"
+date: "Category 5: Informatics / Artificial intelligence · Version 2.0, December 2026"
+lang: en
+---
+"""
+
+
+def competition_md() -> Path:
+    """The manuscript with the fair's title block; the body is identical to manuscript.md."""
+    md = (HERE / "manuscript.md").read_text(encoding="utf-8")
+    end = md.index("\n---\n", 4) + 5
+    out = BUILD / "competition_src.md"
+    out.write_text(COMPETITION_HEAD + md[end:], encoding="utf-8")
+    return out
+
+
 def main():
     BUILD.mkdir(exist_ok=True)
-    for name in ("manuscript", "supplement"):
-        src = HERE / f"{name}.md"
+    jobs = [(HERE / "manuscript.md", "manuscript"), (HERE / "supplement.md", "supplement"), (competition_md(), "competition")]
+    for src, name in jobs:
         if src.exists():
             h = html(src, name)
             pdf(h, BUILD / f"{name}.pdf")
             print("built", BUILD / f"{name}.pdf")
+    (BUILD / "competition_src.md").unlink()
 
 
 if __name__ == "__main__":

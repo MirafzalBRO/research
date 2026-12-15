@@ -508,7 +508,8 @@ the pinned Qwen tokenizer); the pilot in `experiments/pilot/`. The model run its
 (`experiments/belebele/belebele_colab.ipynb`, about 1.5 h on a T4); it was not repeated for this version because the
 recorded outputs are sufficient for every analysis, and re-tokenization confirmed that the recorded inputs are exactly
 those produced by the code. The Belebele data are not redistributed; derived annotation files are shared under CC BY-SA
-4.0 as the dataset licence requires. No human participants took part and no personal data were collected.
+4.0 as the dataset licence requires. Code is released under the MIT licence and the paper, figures, documentation and
+outputs under CC BY 4.0 (`LICENSES.md`). No human participants took part and no personal data were collected.
 
 ### 15.1 Record of revisions
 
@@ -609,32 +610,29 @@ https://doi.org/10.1007/BF01068419
 
 ## Author contributions
 
-Roles follow the CRediT taxonomy and are limited to what the project's records show (decision log, commit history and
-run records; details in `docs/AI_USE.md` of the repository). The records attribute human contributions to the study
-team, which the author leads as team captain, and not to named individuals.
+Roles follow the CRediT taxonomy. They are based on the project's decision log, commit history and run records, and on
+the author's written confirmation of 15 December 2026 (`docs/AI_USE.md` and `docs/FINAL_AUTHOR_CONFIRMATION.md` in the
+repository).
 
-**Study team (led by Rustamjonov Mirafzal):** Conceptualization (choice of the research topic and of its primary focus
-on oʻ/gʻ variants, with Ö/Ğ as an added condition); Methodology (decisions on two points of the pilot protocol: adding
-two apostrophe conditions and using balanced accuracy for the validity gate); Investigation (execution of all model
+**Rustamjonov Mirafzal (sole author):** Conceptualization (choice of the research topic and of its primary focus on
+oʻ/gʻ variants, with Ö/Ğ as an added condition); Methodology (decisions on two points of the pilot protocol: adding two
+apostrophe conditions and using balanced accuracy for the validity gate); Investigation (execution of all model
 experiments on Google Colab and delivery of the unmodified outputs); Project administration (approval of the protocol,
-its amendments, the redesign after the pilot and the code changes before each run; request for the final reanalysis).
+its amendments, the redesign after the pilot and the code changes before each run; request for the final reanalysis);
+Writing – review & editing (review of the design, results, interpretation, limitations and manuscript, with requested
+corrections).
 
-**Amanova Zulxumor** is named by the team as the project's supervisor. No supervisory activity is recorded, so no
-CRediT role is assigned.
+**Amanova Zulxumor:** supervisor of the project.
 
 No human contributor is credited with Software, Data curation, Formal analysis, Visualization or Writing – original
-draft; that work was done with the AI tool described below. No human Writing – review & editing is recorded.
-
-**Pending confirmation** (`docs/FINAL_AUTHOR_CONFIRMATION.md`): which of the team's contributions the author made
-personally, any review or revision of the manuscript by the author, the supervisor's role and consent to be named, and
-the author's acceptance of responsibility for this version.
+draft; that work was done with the AI tool described below.
 
 ## AI tools disclosure
 
 An AI tool (Claude, Anthropic, used through Claude Code) was used extensively. It prepared the topic shortlist and
 proposed the research question, searched and verified the literature, drafted the protocol, made the protocol v2.0
-design choices after the team delegated them (each recorded in `docs/decisions.md`), wrote the experiment and analysis
+design choices after the author delegated them (each recorded in `docs/decisions.md`), wrote the experiment and analysis
 code, labelled the apostrophe positions together with a corpus vote (Section 5), carried out the statistical analyses
 including the post-hoc reanalysis, produced the figures and tables, and drafted and revised this text. The AI tool is
-not an author and cannot take responsibility for the work; responsibility for the content rests with the author. All code, raw
-outputs, decisions and the commit history are public so that every step can be checked.
+not an author and cannot take responsibility for the work. The author has reviewed the work and accepts responsibility
+for the content. All code, raw outputs, decisions and the commit history are public so that every step can be checked.

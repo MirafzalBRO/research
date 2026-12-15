@@ -1,6 +1,7 @@
 # Licences in this repository
 
-Proposed on 15 Dec 2026 (see `docs/decisions.md`); the authors must confirm before publication. Component-by-component
+Approved by the author on 15 Dec 2026 (`docs/FINAL_AUTHOR_CONFIRMATION.md`, section G), subject to applicable ownership
+and third-party permissions; the copyright notice in `LICENSE` is limited to rights the author holds. Component-by-component
 audit and third-party restrictions: `docs/LICENSING_AUDIT.md`.
 
 | Material | Licence | Why |

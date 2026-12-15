@@ -40,3 +40,10 @@ of the Uzbek words in examples, the Russian/Uzbek translations of version 1 (the
 Documentation only (licensing audit, confirmation form, readiness checklist). `make test paper verify`: 14 passed,
 both PDFs built, 73 claims, 0 failures. Manuscript text unchanged by this step. Names, affiliation, supervisor and
 licence statements compared across all publication files: consistent.
+
+## Version 2.0 finalisation, 15 December 2026
+
+`make paper verify test`: manuscript, supplement and research-fair PDFs built; 73 claims, 0 failures; 14 tests passed.
+The research-fair PDF has the same body as the manuscript (resolved sources compared). Pages 1 and 15–16 inspected.
+No change to `experiments/`, `analysis/` or `docs/proposal.md`. Author's confirmation applied; supervisor and
+guardian confirmations and signatures outstanding (`docs/PUBLICATION_READINESS.md`).
