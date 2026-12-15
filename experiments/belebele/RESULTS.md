@@ -1,5 +1,11 @@
 # Main study results (protocol v2.0 §12): Belebele Uzbek, Qwen2.5-7B-Instruct
 
+> **Note added 15 Dec 2026 (paper v2.0).** The numbers below are the pre-registered analysis and remain valid. A
+> post-hoc reanalysis (`../../analysis/`, `../../docs/reanalysis_plan.md`) adds passage-aware tests (same conclusions),
+> equivalence and non-inferiority analyses, and tokenization measures on the complete model input (same H1 result).
+> "C2/C5 change token identity only" below means: same token count and boundaries, different token ids.
+
+
 Run 15 Dec 2026, Colab Tesla T4, code d034ebb, 7,300 forward passes in 93 min. Raw outputs, logs and environment in
 `outputs/run_d034ebb/` (unmodified upload); `summary_recomputed.json` is an independent re-run of
 `analyze_belebele.py` here, identical to the Colab summary. Figure: `outputs/fig_effects.png`.
