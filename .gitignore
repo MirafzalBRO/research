@@ -21,3 +21,12 @@ __pycache__/
 # Downloaded model folders (run_pilot.py)
 experiments/pilot/models/
 experiments/belebele/models/
+
+# Third-party inputs downloaded for the reanalysis (pinned revisions; see analysis/README.md)
+data/belebele
+data/qwen_tokenizer
+data/wikipedia
+
+# Manuscript build intermediates
+manuscript/build/*.html
+manuscript/build/_pdf.js

@@ -25,12 +25,13 @@ Rows are sorted from most to least frequent. Expect roughly 1–1.5 hours per pe
    - **UNSURE**: you cannot decide; say why in the note column.
    The example column shows one sentence where the word occurs (word in `[[ ]]`). You may use the official
    spelling dictionary; for a doubtful word, write its dictionary form in the note.
-3. **Upload both filled sheets** to the project thread. Claude runs `agreement.py`, which checks that every row
-   has a valid label, reports agreement (raw, Cohen's kappa, occurrence-weighted, and agreement on TUTUQ), and
+3. **Check agreement.** `python agreement.py --a annotator_A.xlsx --b annotator_B.xlsx --out .` checks that every
+   row has a valid label, reports agreement (raw, Cohen's kappa, occurrence-weighted, and agreement on TUTUQ), and
    produces `adjudication.xlsx` with every row where A and B differ or either said UNSURE.
 4. **Adjudicate.** A, B and the third person discuss each row in `adjudication.xlsx` and fill in `final`
-   (OG, TUTUQ or QUOTE) and a short `reason`. Upload it.
-5. Claude produces `belebele_tutuq_exceptions.csv` (every mark that is not oʻ/gʻ) and `final_labels.csv`.
+   (OG, TUTUQ or QUOTE) and a short `reason`.
+5. **Export.** Re-run `agreement.py` with `--adjudicated adjudication.xlsx`; it writes `belebele_tutuq_exceptions.csv`
+   (every mark that is not oʻ/gʻ) and `final_labels.csv`.
    The converter will treat every o/g + mark as oʻ/gʻ except the listed ones.
 6. **Spot check** (later, once the converter exists): A and B read 30 random converted passages and count errors.
 

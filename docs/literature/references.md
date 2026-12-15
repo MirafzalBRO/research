@@ -42,3 +42,46 @@ Last updated: 2026-12-13 (second pass).
 - R15: confirm the official publication date (effective date = publication + 6 months; press gives 22 April 2027).
 - R17: open the Belebele paper to confirm venue.
 - R18: read the model card (training data, script).
+
+## Verification pass, 15 December 2026 (paper version 2.0)
+
+Each reference cited in `manuscript/manuscript.md` was re-checked against its official landing page or a bibliographic
+database on 15 Dec 2026. "Paper #" is the number in the manuscript's reference list. Changes from the table above are
+in bold.
+
+| Paper # | ID | Checked against | Result |
+| --- | --- | --- | --- |
+| 1 | R1 | ACL Anthology landing page | Confirmed: 16 authors, ACL 2025 Vol. 1 Long Papers, pp. 22816–22838, DOI 10.18653/v1/2025.acl-long.1112 |
+| 2 | R17 paper | ACL Anthology landing page | **Now verified (was V3):** Bandarkar et al., ACL 2024 Vol. 1, pp. 749–775, DOI 10.18653/v1/2024.acl-long.44. Dataset licence CC BY-SA 4.0 and current revision c8e56b6f confirmed via Hugging Face API |
+| 3 | R19 + new | arXiv listing; Hugging Face API | Qwen2.5 technical report, arXiv:2412.15115 (Qwen Team, 2024). Model revision a09a3545 and Apache-2.0 licence confirmed |
+| 4 | **new R22** | NeurIPS 2023 proceedings page | Dettmers, Pagnoni, Holtzman, Zettlemoyer. QLoRA (source of the NF4 data type), NeurIPS 2023, arXiv:2305.14314 |
+| 5 | R21 | GitHub repository | Confirmed: unpublished draft with code (MIT; data CC BY-SA 4.0); no arXiv or venue found. Six models, Belebele, FLORES-200 |
+| 6 | R3 | Press (Kursiv, UzDaily, Spot.uz) | Unchanged: full report still not read (V3) |
+| 7 | R2 | ACL Anthology PDF | Confirmed; **pages 1074–1086** added (ACL 2026 Vol. 4 SRW) |
+| 8 | R5 | arXiv | Confirmed: arXiv:2612.01807v1, 2 Dec 2026; no journal reference |
+| 9 | R7 | ACL Anthology landing page | Confirmed: W-NUT 2026, pp. 167–181. Landing page shows DOI "10.18653/2026.wnut-1.12" (without "v1", unusual form); the paper cites the Anthology URL instead of this DOI |
+| 10 | R8 | ACL Anthology PDF | Confirmed: LoResLM 2026, pp. 570–583; "apostrophe and dash normalization are no-ops (0%)" |
+| 11 | R9 | ACL Anthology PDF | Confirmed: ACL 2026 Vol. 4 SRW, pp. 188–205 |
+| 12 | R10 | ACL Anthology landing page | Confirmed; Anthology lists **Guohao Wei** (used in the paper); DOI 10.18653/v1/2026.africanlp-main.10 |
+| 13 | R11 | arXiv; web search | arXiv v1 only, comment "Accepted to AACL-IJCNLP 2026"; **no proceedings version found**, so cited as arXiv with that note |
+| 14 | R15 | lex.uz | Confirmed: OʻRQ-1184, signed 21 Oct 2026, enters into force six months after official publication; table lists Ö, Ğ, Ş, Ç and ʼ |
+| 15 | R20 | Hugging Face | Confirmed revision b04c8d1c; file SHA-256 re-checked by re-running `machine_labels.py` (labels reproduced exactly) |
+| 16 | **new R23** | Springer / RePEc | McNemar (1947), Psychometrika 12(2):153–157, DOI 10.1007/BF02295996 |
+| 17 | **new R24** | Scilit (Wiley record) | Durkalski, Palesch, Lipsitz, Rust (2003), Statistics in Medicine 22(15):2417–2428, DOI 10.1002/sim.1438 |
+| 18 | **new R25** | Bibliographic records | Holm (1979), Scandinavian Journal of Statistics 6(2):65–70 |
+| 19 | **new R26** | ICLR 2024 virtual site; arXiv | Zheng, Zhou, Meng, Zhou, Huang (2024), Large Language Models Are Not Robust Multiple Choice Selectors, ICLR 2024, arXiv:2309.03882 |
+| 20 | **new R27** | Zenodo record | Roʻzimatov (2026), The Tokenization Premium…, DOI 10.5281/zenodo.21872526 (deposited 10 Aug 2026; listed as BG Pulse Journal 2(08):340–352). Token counts only; no answer-quality evaluation stated |
+| 21 | **new R28** | GitHub repository | Qodiraliyev (2026), "Does the new Uzbek alphabet make tokenization cheaper?" Token counts only, apostrophe variants normalised; no paper |
+| 22 | R16 | Hugging Face | Unchanged |
+| 23 | **new R29** | Crossref | Schuirmann (1987), J. Pharmacokinetics and Biopharmaceutics 15(6):657–680, DOI 10.1007/BF01068419 |
+| 24 | **new R30** | Bibliographic records | Liang and Zeger (1986), Biometrika 73(1):13–22, DOI 10.1093/biomet/73.1.13 |
+
+Not cited in version 2.0 (less directly relevant): R4 (could not be re-checked on 15 Dec: GitHub page rate-limited;
+status on 13 Dec: unpublished), R6 (re-checked: still "submitted to IEEE Access"), R12, R13, R14, R18 (pilot model,
+named in the text only).
+
+**Originality after this pass.** Apostrophe variants and Ö/Ğ on Belebele were already tested by R21 (six models) and
+token costs by R3, R27, R28. No peer-reviewed or preprint study found tests (a) a meaning-neutral control matched in
+number of edits, (b) answer-flip and confidence-shift measures, (c) whether the size of the tokenization change predicts
+flips, or (d) equivalence/non-inferiority of apostrophe variants. The paper claims only these additions, and describes
+itself as an independent replication otherwise.

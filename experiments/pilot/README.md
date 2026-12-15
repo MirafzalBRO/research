@@ -7,7 +7,7 @@ This folder implements the protocol exactly as written. The issues found during 
 ## How to run
 
 Open `pilot_colab.ipynb` in Google Colab with a T4 GPU and choose Run all. No Hugging Face login is needed.
-It downloads `pilot_outputs.zip` at the end; upload it to the project so the raw outputs are committed.
+It downloads `pilot_outputs.zip` at the end; commit its contents unmodified to `outputs/<run folder>/`.
 
 Locally (with a CUDA GPU):
 
