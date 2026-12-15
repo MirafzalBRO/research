@@ -8,8 +8,9 @@ Last updated: 2026-12-13. Full reference details and verification status: `refer
 - The link between **tokenization and accuracy** is already tested across Turkic languages, including Uzbek
   Latin and Cyrillic, but only by comparing languages (correlational) [R2]. The same holds for TokLens [R9]
   and the Token Tax [R10].
-- **Open gap:** no study found tests whether changing only the oʻ/gʻ character, or using Ö/Ğ, changes an
-  LLM's answers. "Open" means we found none, not that none exists.
+- ~~**Open gap:** no study found tests whether changing only the oʻ/gʻ character, or using Ö/Ğ, changes an
+  LLM's answers.~~ **Superseded 15 Dec 2026:** R21 (Yoldoshxojayev 2026, unpublished draft) tests exactly this on
+  Belebele with six models. See "Update, 15 December 2026" below.
 
 ## Evidence comparison
 
@@ -53,3 +54,17 @@ Less direct: TokLens [R9], Token Tax [R10], UzbekPER [R12], Saidzoda et al. [R13
 ## Not yet searched
 
 Google Scholar, Russian- and Uzbek-language journals.
+
+## Update, 15 December 2026 (paper version 2.0)
+
+- **Closest prior work: R21.** Apostrophe variants, a random mix, the full 2026 alphabet and each half of it, Cyrillic;
+  six open models; Belebele and FLORES-200; letter log-probability scoring; McNemar + Holm; passage-cluster bootstrap.
+  No significant apostrophe effect; full new alphabet −3.1 to −9.6 points; Qwen2.5-7B Ö/Ğ alone −1.2 (n.s.).
+  Not peer reviewed.
+- **New token-cost studies:** Roʻzimatov 2026 (Zenodo, R27) and Qodiraliyev 2026 (GitHub, R28) measure tokenization
+  overhead of current and reformed alphabets; neither evaluates answers.
+- **Method references added:** clustered matched-pair test (Durkalski et al. 2003, R24), TOST (Schuirmann 1987, R29),
+  GEE (Liang and Zeger 1986, R30), Holm (1979, R25), MCQ selection bias (Zheng et al. 2024, R26), NF4 (QLoRA, R22).
+- **Venues checked:** Kletz et al. (R11) still arXiv-only; Yusupov et al. (R6) still submitted; Belebele paper verified.
+- **Revised gap statement:** what remains new is the matched meaning-neutral control, flip/confidence measures, the
+  tokenization-size test and equivalence/non-inferiority inference, on one model. See `references.md`, verification pass.

@@ -29,6 +29,13 @@
 | 2026-12-14 | Pilot run 3 (code e66585f): **NO-GO** by the pre-registered rule | V1 failed for both models (balanced accuracy Qwen 39.2%, Llama-Uz 27.2%); see `experiments/pilot/RESULTS.md` |
 | 2026-12-13 | Pilot code ready (`experiments/pilot/`); team runs it in Colab on a T4 | Container has no GPU |
 
+| 2026-12-15 | (Claude, at Gulbahor's request "finalize for academic publication") Post-hoc reanalysis v2.0 in `analysis/`, documented in `docs/reanalysis_plan.md`; protocol §12 left unchanged | Review found a wrong C5 tokenization claim, McNemar tests ignoring passage clustering, no equivalence analysis |
+| 2026-12-15 | (Claude) Cluster-adjusted McNemar (Durkalski 2003) + passage sign-flip test replace exact McNemar in family F1; same Holm family | 824 of 900 questions share a passage. No conclusion changed |
+| 2026-12-15 | (Claude) Equivalence (TOST) and non-inferiority use the pre-registered ±2-pp margin (§2); no new margin chosen | Avoids choosing a margin after seeing results |
+| 2026-12-15 | (Claude) Model inference not repeated | Re-tokenization reproduces every recorded input length; recorded probabilities suffice for every analysis |
+| 2026-12-15 | (Claude) Licences: code MIT; paper, figures, documentation and model outputs CC BY 4.0; files containing Belebele text CC BY-SA 4.0 (`LICENSE`, `LICENSES.md`). **Team to confirm** | Repository had no licence (open item 6); Belebele's CC BY-SA 4.0 requires share-alike for derived text |
+| 2026-12-15 | (Claude) Native-speaker validation prepared (379 site types, `experiments/annotation/VALIDATION.md`), **not performed** | Labels remain machine-made; reported as an outstanding limitation |
+
 ## Still open (blockers and checks)
 
 1. **Gated model access:** someone on the team must request access to meta-llama/Llama-3.1-8B-Instruct and google/gemma-2-9b-it on Hugging Face. This does not block the pilot.
@@ -36,8 +43,10 @@
 3. **Belebele tutuq word list:** a native speaker must list words where ' after o/g is a tutuq belgisi (for example moʼtabar) before Belebele is used.
 4. **Ş/Ç code points:** confirm cedilla forms (U+015E/U+00C7) by copying from the official law text before C8.
 5. **Uzbek-tuned model card:** training data and script not yet verified.
-6. **Repository licence:** not chosen.
-7. **Paper:** draft written from the results; the team must add names, read it, and export the PDF by 3 Jan 2027.
+6. **Repository licence:** proposed on 15 Dec 2026 (MIT for code, CC BY 4.0 / CC BY-SA 4.0 for content); the team must confirm.
+7. **Paper:** version 2.0 in `manuscript/` (build with `make paper`). The team must confirm the author list, affiliation and the supervisor's role.
+8. **Native-speaker validation** of the apostrophe labels (`experiments/annotation/VALIDATION.md`): outstanding.
+9. **Replication with more models** (for peer review): not run; needs a GPU (Colab notebook exists).
 
 ## 2026-12-15: Closest prior work found after the experiments (R21)
 
