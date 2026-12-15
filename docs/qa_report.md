@@ -19,3 +19,18 @@
 
 Not checked here: Antiplagiat or other commercial plagiarism checkers (the team should run one), native-speaker reading
 of the Uzbek words in examples, the Russian/Uzbek translations of version 1 (they are not updated to v2.0).
+
+## Final check, 15 December 2026 (contribution statements)
+
+| Check | How | Result |
+| --- | --- | --- |
+| Full pipeline from the recorded outputs | `make reanalysis paper verify test original` | Exit 0 in 4 min 55 s |
+| Pre-registered analysis | `make original` | Identical to `summary.json` |
+| Unit tests | `make test` | 14 passed |
+| Manuscript numbers | `verify_manuscript.py` | 73 claims, 0 failures |
+| Figures and tables regenerated | `git diff` after `make reanalysis` | Tables, PNG figures and `analysis/results/` byte-identical; figure PDFs and validation sheets differ only in embedded timestamps (cell contents compared) and were not committed |
+| PDFs | Visual inspection of manuscript pages 1, 15–16 and supplement page 1 | 16 and 5 pages; contribution and disclosure sections render correctly |
+| Consistency | Author name and school, supervisor, CRediT roles and AI disclosure compared across manuscript, PDF, supplement, README, `CITATION.cff`, `docs/AI_USE.md` | Consistent |
+| Raw outputs, results, protocol | `git diff` on `experiments/`, `analysis/`, `docs/proposal.md` | No changes |
+| Credentials and personal data | Scan of the diff and repository for e-mail addresses and API tokens | None found |
+| Repository integrity | `git fsck`; push without force | No errors |

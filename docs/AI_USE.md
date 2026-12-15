@@ -1,70 +1,72 @@
 # Contributions and AI use
 
-This is the repository's single statement on who did what, including the use of AI tools. The paper carries the same
-content in shorter form (sections "Author contributions" and "AI tools disclosure" of `manuscript/manuscript.md`).
-Other files refer here rather than repeat it.
+The repository's single statement on who did what, including the use of AI tools. The paper carries the same content
+in shorter form (sections "Author contributions" and "AI tools disclosure" of `manuscript/manuscript.md`). Open
+personal confirmations are in `docs/FINAL_AUTHOR_CONFIRMATION.md`.
 
-## Sources of evidence
+## Evidence used
 
-Only the following records were used; nothing is attributed without one of them.
+| Kind | Source | What it can show |
+| --- | --- | --- |
+| Documented decision | `docs/decisions.md`; commit messages ("approved 13 Dec") | Which decisions the team made or approved, and which the AI tool made |
+| Experimental record | `experiments/*/outputs/` (`nvidia_smi.txt`, `pip_freeze.txt`, stdout logs), `RESULTS.md`, `NOTE.md` | That each run happened on a Colab T4 GPU at a pinned commit and was committed unmodified; not who pressed Run |
+| Reported by the team | Written instructions from the team's project account (held by Gulbahor), 13–15 Dec 2026 | Topic choice, author name, captain role, grade and school, supervisor's name and role |
+| Repository history | `git log` (every commit authored by the AI tool; history not rewritten) | That all files were written by the AI tool; no human edit is recorded |
 
-- `docs/decisions.md`: every decision, with who made or approved it.
-- The commit history (all commits were made by the AI tool; it has not been rewritten).
-- `experiments/*/outputs/` and `RESULTS.md`: run dates, hardware and the note that outputs are unmodified uploads.
-- The team's written instructions to the AI tool, given through the team's project account (held by Gulbahor). The
-  author's name and school and the supervisor's name and role come from these instructions (15 Dec 2026).
-
-For most human actions the records name the study team or the project account, not an individual. Such actions are
-listed below as the team's and appear under "To confirm before submission".
+The records name "the team" or the project account for every human action. None names Rustamjonov Mirafzal or Amanova
+Zulxumor as the person who did a specific task.
 
 ## Contributors
 
-| Contributor | Role in the study |
-| --- | --- |
-| Rustamjonov Mirafzal | Author and team captain, Angren specialized school |
-| Amanova Zulxumor | Supervisor (named by the team; activities not recorded) |
-| Other team members | None named in the records |
-| Claude (Anthropic) | AI tool used through Claude Code, 10–15 December 2026. Not an author |
+| Contributor | Role | Basis |
+| --- | --- | --- |
+| Rustamjonov Mirafzal | Sole author; team captain; 11th grade, Angren specialized school | Reported by the team |
+| Amanova Zulxumor | Named as supervisor | Reported by the team; no activity recorded |
+| Other team members | None named | No record |
+| Claude (Anthropic) | AI tool used through Claude Code, 10–15 Dec 2026; not an author | Commit history, decision log |
 
 ## Who did what
 
-| Activity | Human (recorded) | AI tool |
-| --- | --- | --- |
-| Research topic selection | Team chose the topic from a shortlist | Prepared the shortlist |
-| Research question | Team set the primary focus (oʻ/gʻ variants), added Ö/Ğ as a condition, accepted Kletz et al. 2026 as prior work | Proposed the question and its wording |
-| Experimental design and protocol | Team decided two pilot questions (add C4/C5; keep the V1 threshold) and approved protocol v1.1, the pilot run and the code fixes | Drafted protocol v1.0, v1.1 and all of §12 (v2.0) |
-| Scientific decisions after the pilot | Team approved the Belebele redesign and delegated the remaining choices (14 Dec) | Made those choices, including the machine-labelling deviation; rows marked "(Claude)" in `docs/decisions.md` |
-| Dataset selection and preparation | Approved through the protocol | Proposed TUMLU-mini and Belebele, pinned versions, wrote the conversion and checks |
-| Model experiments | Team ran the Colab notebooks on a T4 GPU (pilot runs 1–3, main run) and supplied the outputs unmodified | Wrote the notebooks and run scripts |
-| Apostrophe labelling | None (native-speaker validation not done) | Scripted corpus vote; review of the 86 unattested site types (method `claude-review` in `experiments/annotation/*.csv`) |
-| Statistical analysis, reanalysis, figures | Team requested the reanalysis for publication | Designed, ran and documented all analyses (`analysis/`, `docs/reanalysis_plan.md`) |
-| Reviewing and interpreting results | Not recorded | Wrote the interpretation in `RESULTS.md` and the paper |
-| Literature search and verification | None recorded | Searched, read and verified all references (`docs/literature/`) |
-| Manuscript writing and revision | Team requested the paper and its finalisation; revision by a person not recorded | Drafted and revised all text, including the translations of version 1 |
-| Supervision | Not recorded | None |
+| Activity | Human contribution | Evidence | AI tool |
+| --- | --- | --- | --- |
+| Topic selection | Team chose the topic from a shortlist | Reported; decision log | Prepared the shortlist |
+| Research question | Team set the focus (oʻ/gʻ variants), added Ö/Ğ as a condition, accepted Kletz et al. 2026 as prior work | Reported; decision log | Proposed and worded the question |
+| Protocol and design | Team decided two pilot points (add C4/C5; balanced accuracy for V1) and approved protocol v1.1 and the Belebele redesign | Decision log ("Gulbahor") | Drafted protocol v1.0, v1.1 and §12 (v2.0) |
+| Scientific decisions after 14 Dec | Team delegated the remaining choices | Decision log | Made them; rows marked "(Claude)", including the machine-labelling deviation |
+| Datasets | Approved through the protocol | Decision log | Proposed, pinned and prepared TUMLU-mini and Belebele; wrote the conversion and checks |
+| Model experiments | Team ran the Colab notebooks (pilot runs 1–3, main run) and supplied the outputs | Run records; reported | Wrote the notebooks and run scripts |
+| Code changes before runs | Team approved each fix | Commit messages, decision log | Wrote the fixes |
+| Apostrophe annotation | None; native-speaker validation not done | `VALIDATION.md` | Scripted corpus vote; review of 86 unattested site types (method `claude-review` in `experiments/annotation/*.csv`) |
+| Statistical analysis | Team requested the reanalysis | Decision log | Designed, ran and documented all analyses (`analysis/`, `docs/reanalysis_plan.md`) |
+| Figures and tables | None | Commit history | Generated all of them (`analysis/figures.py`, `analysis/tables.py`) |
+| Results review and interpretation | Not recorded | None | Wrote `RESULTS.md` and the paper's interpretation |
+| Literature | None recorded | None | Searched, read and verified all references (`docs/literature/`) |
+| Manuscript | Team requested the paper and its finalisation; no human revision recorded | Commit history | Drafted and revised all text, including the translations of version 1 |
+| Supervision | Not recorded | None | None |
 
-In CRediT terms, the roles Software, Data curation, Formal analysis, Visualization and Writing – original draft were
-carried out by the AI tool, and no human contributor is credited with them. The AI tool is not listed as an author or
-contributor because it cannot take responsibility for the work.
+## CRediT audit
+
+| Role | Attribution | Basis |
+| --- | --- | --- |
+| Conceptualization | Study team | Decision log; reported |
+| Methodology | AI tool; study team for two pilot decisions | Decision log |
+| Investigation | Study team (running the experiments) | Run records; reported |
+| Software | AI tool only | Commit history |
+| Data curation | AI tool only | Commit history |
+| Formal analysis | AI tool only | Commit history |
+| Visualization | AI tool only | Commit history |
+| Writing – original draft | AI tool only | Commit history |
+| Writing – review & editing | Not assigned; no human revision recorded | Pending confirmation |
+| Supervision | Not assigned; no activity recorded | Pending confirmation |
+| Project administration | Study team (approvals and requests) | Decision log |
+
+The AI tool is not listed as an author or CRediT contributor because it cannot take responsibility for the work; its
+roles are stated in the AI disclosure instead. Team-level roles are not attributed to an individual until confirmed.
 
 ## Responsibility and checking
 
-The author takes responsibility for the content of the paper. Every number in the manuscript is checked against the
-result files by `analysis/verify_manuscript.py`, every reference was checked against its source, and all code, raw
-outputs and decisions are public. The apostrophe labels are machine-made and have not been checked by a native speaker
+Responsibility for the paper rests with the author once the author has confirmed it (item 5 of
+`docs/FINAL_AUTHOR_CONFIRMATION.md`). Every number in the manuscript is checked against the result files by
+`analysis/verify_manuscript.py`, every reference was checked against its source, and all code, raw outputs and
+decisions are public. The apostrophe labels are machine-made and have not been checked by a native speaker
 (`experiments/annotation/VALIDATION.md`).
-
-## To confirm before submission
-
-The author and supervisor must confirm these facts. The paper's contribution statement marks the same items.
-
-1. Which of the team actions above Rustamjonov Mirafzal did personally: choosing the topic and focus, deciding and
-   approving the protocol amendments, approving the redesign, and running the Colab notebooks.
-2. Whether anyone else did any of those actions (another team member, or the holder of the project account); if so,
-   that person's name and role.
-3. Whether the author read, checked or revised the results and the manuscript, and which parts.
-4. What the supervisor did (for example advice on the topic, review of the protocol or manuscript, or nothing beyond
-   being named), and that Amanova Zulxumor agrees to be named.
-5. That the author has read the final paper and accepts responsibility for it.
-
-Nothing should be added that did not happen. Once confirmed, replace the marked text in the paper and in this section.

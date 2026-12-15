@@ -39,6 +39,7 @@ AI tool after the team delegated the remaining choices on 14 Dec 2026; see `docs
 | 2026-12-15 | (Claude) Native-speaker validation prepared (379 site types, `experiments/annotation/VALIDATION.md`), **not performed** | Labels remain machine-made; reported as an outstanding limitation |
 | 2026-12-15 | (Claude, at the team's request) AI-use statement consolidated in `docs/AI_USE.md`; author contributions added to the paper; process wording removed from READMEs. No decision record, deviation or result changed | One accurate attribution statement instead of scattered notes |
 | 2026-12-15 | (Claude, at the team's request) CRediT contribution statement written from the records only; items without a record (individual roles, review of the manuscript, supervisor's activities) marked for confirmation | No contribution is attributed without evidence |
+| 2026-12-15 | (Claude, at the team's request) Contribution statements limited to team-level roles; no CRediT role assigned to the supervisor; open personal facts collected in `docs/FINAL_AUTHOR_CONFIRMATION.md` | Records name the team, not individuals, and record no supervisory activity |
 
 ## Still open (blockers and checks)
 
@@ -48,7 +49,7 @@ AI tool after the team delegated the remaining choices on 14 Dec 2026; see `docs
 4. **Ş/Ç code points:** confirm cedilla forms (U+015E/U+00C7) by copying from the official law text before C8.
 5. **Uzbek-tuned model card:** training data and script not yet verified.
 6. **Repository licence:** proposed on 15 Dec 2026 (MIT for code, CC BY 4.0 / CC BY-SA 4.0 for content); the team must confirm.
-7. **Paper:** version 2.0 in `manuscript/` (build with `make paper`). The team must confirm the author list, affiliation, the supervisor's role and the author contribution statement (`docs/AI_USE.md`).
+7. **Paper:** version 2.0 in `manuscript/` (build with `make paper`). Personal confirmations (author's contributions, supervisor's role and consent, author's approval) are listed in `docs/FINAL_AUTHOR_CONFIRMATION.md`.
 8. **Native-speaker validation** of the apostrophe labels (`experiments/annotation/VALIDATION.md`): outstanding.
 9. **Replication with more models** (for peer review): not run; needs a GPU (Colab notebook exists).
 

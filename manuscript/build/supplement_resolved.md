@@ -1,7 +1,7 @@
 ---
 title: "Supplementary material: Does the apostrophe matter? Uzbek oʻ/gʻ spelling and the answers of a large language model"
 author:
-  - "Rustamjonov Mirafzal"
+  - "Rustamjonov Mirafzal (Angren specialized school, Uzbekistan)"
 date: "Version 2.0, December 2026"
 lang: en
 ---
@@ -188,3 +188,7 @@ letter-stratified bootstrap). The re-implemented passage-cluster bootstrap (nump
 differ from the original implementation by about 0.1 pp at most (largest: C7 − NF flip-rate difference [+3.0, +7.9] →
 [+3.1, +7.8]; C5 − NF [−4.4, −0.4] → [−4.5, −0.6]; N − C6 [−1.7, +1.2] → [−1.8, +1.2]). All point estimates are
 unchanged.
+
+## Contributions and AI use
+
+As stated in the main paper (sections "Author contributions" and "AI tools disclosure") and in `docs/AI_USE.md`.

@@ -609,23 +609,25 @@ https://doi.org/10.1007/BF01068419
 
 ## Author contributions
 
-Roles follow the CRediT taxonomy and are limited to activities recorded in the project's decision log and run records
-(details in `docs/AI_USE.md` of the repository).
+Roles follow the CRediT taxonomy and are limited to what the project's records show (decision log, commit history and
+run records; details in `docs/AI_USE.md` of the repository). The records attribute human contributions to the study
+team, which the author leads as team captain, and not to named individuals.
 
-**Rustamjonov Mirafzal (author, team captain):** Conceptualization (selection of the research topic and of its primary
-focus on oʻ/gʻ variants, with Ö/Ğ as an added condition); Investigation (execution of the model experiments on Google
-Colab and delivery of the unmodified outputs); Project administration (approval of the protocol, its amendments, the
-redesign after the pilot; request for the final reanalysis).
+**Study team (led by Rustamjonov Mirafzal):** Conceptualization (choice of the research topic and of its primary focus
+on oʻ/gʻ variants, with Ö/Ğ as an added condition); Methodology (decisions on two points of the pilot protocol: adding
+two apostrophe conditions and using balanced accuracy for the validity gate); Investigation (execution of all model
+experiments on Google Colab and delivery of the unmodified outputs); Project administration (approval of the protocol,
+its amendments, the redesign after the pilot and the code changes before each run; request for the final reanalysis).
 
-**Amanova Zulxumor (supervisor):** Supervision (named as supervisor by the team; specific activities to be confirmed).
+**Amanova Zulxumor** is named by the team as the project's supervisor. No supervisory activity is recorded, so no
+CRediT role is assigned.
 
 No human contributor is credited with Software, Data curation, Formal analysis, Visualization or Writing – original
-draft; that work was done with the AI tool described below.
+draft; that work was done with the AI tool described below. No human Writing – review & editing is recorded.
 
-**To confirm before submission.** The records attribute the actions listed for the author to the study team rather
-than to a named person. The author must confirm which were done personally, whether any other team member should be
-named, and any review or revision of the results and manuscript (Writing – review & editing). The supervisor's
-specific activities are not recorded and must be stated by the supervisor.
+**Pending confirmation** (`docs/FINAL_AUTHOR_CONFIRMATION.md`): which of the team's contributions the author made
+personally, any review or revision of the manuscript by the author, the supervisor's role and consent to be named, and
+the author's acceptance of responsibility for this version.
 
 ## AI tools disclosure
 
@@ -634,5 +636,5 @@ proposed the research question, searched and verified the literature, drafted th
 design choices after the team delegated them (each recorded in `docs/decisions.md`), wrote the experiment and analysis
 code, labelled the apostrophe positions together with a corpus vote (Section 5), carried out the statistical analyses
 including the post-hoc reanalysis, produced the figures and tables, and drafted and revised this text. The AI tool is
-not an author and cannot take responsibility for the work; the author is responsible for the content. All code, raw
+not an author and cannot take responsibility for the work; responsibility for the content rests with the author. All code, raw
 outputs, decisions and the commit history are public so that every step can be checked.
