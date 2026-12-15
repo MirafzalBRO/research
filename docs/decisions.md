@@ -42,6 +42,7 @@ AI tool after the team delegated the remaining choices on 14 Dec 2026; see `docs
 | 2026-12-15 | (Claude, at the team's request) Contribution statements limited to team-level roles; no CRediT role assigned to the supervisor; open personal facts collected in `docs/FINAL_AUTHOR_CONFIRMATION.md` | Records name the team, not individuals, and record no supervisory activity |
 | 2026-12-15 | (Claude, at the team's request) Licensing audit, confirmation form and publication readiness checklist added; licences remain proposals | Licences need the team's approval; no legal claims made |
 | 2026-12-15 | Author's confirmation (form committed from the author's account, `e689288`): sole author; personally did the team actions in the log; reviewed the paper; accepts responsibility; approves the licences; copyright notice to be rights-qualified. Applied to the paper, `docs/AI_USE.md`, `LICENSE`, `LICENSES.md` | Author's own answers. Supervisor's activities (section D) and the supervisor's and guardian's confirmations are entered by the author, unsigned, and not yet applied |
+| 2026-12-15 | Supervisor's confirmation (advice on topic; review of protocol, results and manuscript; consent to be named) and parent/guardian consent, reported by the team; form signed by all three, original kept private. Public form replaced by a summary without signatures or the guardian's identity. Supervisor credited with Supervision and Writing – review & editing | All required approvals obtained; private details kept out of the public repository |
 
 ## Still open (blockers and checks)
 
@@ -51,7 +52,7 @@ AI tool after the team delegated the remaining choices on 14 Dec 2026; see `docs
 4. **Ş/Ç code points:** confirm cedilla forms (U+015E/U+00C7) by copying from the official law text before C8.
 5. **Uzbek-tuned model card:** training data and script not yet verified.
 6. **Repository licence:** approved by the author on 15 Dec 2026 (MIT for code, CC BY 4.0 / CC BY-SA 4.0 for content).
-7. **Paper:** version 2.0 in `manuscript/`. Author's confirmation applied. Outstanding: the supervisor's own confirmation of role and consent, the guardian's own confirmation, and signatures and dates (`docs/PUBLICATION_READINESS.md`).
+7. **Paper:** version 2.0 in `manuscript/`; all required approvals obtained (15 Dec 2026). Released as `v2.0.0`; Zenodo deposit prepared, not published.
 8. **Native-speaker validation** of the apostrophe labels (`experiments/annotation/VALIDATION.md`): outstanding.
 9. **Replication with more models** (for peer review): not run; needs a GPU (Colab notebook exists).
 

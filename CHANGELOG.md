@@ -22,7 +22,8 @@ Post hoc; documented in `docs/reanalysis_plan.md`. No model inference repeated; 
   contribution statement in the paper (team-level roles only; no role assigned without a record) and
   `docs/FINAL_AUTHOR_CONFIRMATION.md` (a form to complete), `docs/LICENSING_AUDIT.md` and
   `docs/PUBLICATION_READINESS.md`.
-- **Applied:** author's confirmation (sole author, personal contributions, review, responsibility, licences);
+- **Applied:** signed confirmations of the author, supervisor and parent/guardian (public summary only); supervisor
+  credited with Supervision and Writing – review & editing; author's contributions, review, responsibility, licences;
   rights-qualified copyright notice; research-fair PDF built from v2.0 (`manuscript/build/competition.pdf`).
 - **Added:** paper v2.0 and supplement (Markdown sources, generated tables, five figures, PDF), number verification
   script, README, licences, CITATION.cff, requirements, Makefile, unit tests for the statistics.

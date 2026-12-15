@@ -611,7 +611,7 @@ https://doi.org/10.1007/BF01068419
 ## Author contributions
 
 Roles follow the CRediT taxonomy. They are based on the project's decision log, commit history and run records, and on
-the author's written confirmation of 15 December 2026 (`docs/AI_USE.md` and `docs/FINAL_AUTHOR_CONFIRMATION.md` in the
+the written confirmations of the author and the supervisor of 15 December 2026 (`docs/AI_USE.md` and `docs/FINAL_AUTHOR_CONFIRMATION.md` in the
 repository).
 
 **Rustamjonov Mirafzal (sole author):** Conceptualization (choice of the research topic and of its primary focus on
@@ -622,7 +622,8 @@ its amendments, the redesign after the pilot and the code changes before each ru
 Writing – review & editing (review of the design, results, interpretation, limitations and manuscript, with requested
 corrections).
 
-**Amanova Zulxumor:** supervisor of the project.
+**Amanova Zulxumor (supervisor):** Supervision (advice on the topic and research question; review of the protocol and
+of the results); Writing – review & editing (review of the manuscript).
 
 No human contributor is credited with Software, Data curation, Formal analysis, Visualization or Writing – original
 draft; that work was done with the AI tool described below.

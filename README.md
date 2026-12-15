@@ -4,7 +4,7 @@ Research code, data provenance, raw outputs and paper for a controlled experimen
 Uzbek letters oʻ and gʻ (ʻ ‘ ' ` ʼ, a mixture, or the 2026-alphabet letters Ö/Ğ) changes the answers of
 Qwen2.5-7B-Instruct on the Uzbek Belebele reading-comprehension benchmark.
 
-**Paper (version 2.0, preprint, not peer reviewed):** [`manuscript/manuscript.md`](manuscript/manuscript.md) ·
+**Paper (version 2.0, preprint, not peer reviewed; release `v2.0.0`):** [`manuscript/manuscript.md`](manuscript/manuscript.md) ·
 PDF: [`manuscript/build/manuscript.pdf`](manuscript/build/manuscript.pdf) ·
 supplement: [`manuscript/build/supplement.pdf`](manuscript/build/supplement.pdf) ·
 research-fair version: [`manuscript/build/competition.pdf`](manuscript/build/competition.pdf)
@@ -26,7 +26,7 @@ research-fair version: [`manuscript/build/competition.pdf`](manuscript/build/com
 | `docs/proposal.md` | Pre-registered protocol (v1.0–v1.1 for the pilot, §12 = v2.0 for the main study). Unchanged since the run |
 | `docs/decisions.md` | Decision log, including every deviation and who made each decision |
 | `docs/AI_USE.md` | Contributions (CRediT audit) and AI-use disclosure |
-| `docs/FINAL_AUTHOR_CONFIRMATION.md` | Form for the author's and supervisor's confirmations before publication |
+| `docs/FINAL_AUTHOR_CONFIRMATION.md` | Public summary of the signed author, supervisor and guardian confirmations |
 | `docs/LICENSING_AUDIT.md` | Licence of every component and third-party restrictions |
 | `docs/PUBLICATION_READINESS.md` | What is done, what needs human approval, and the release steps |
 | `docs/reanalysis_plan.md` | Post-hoc reanalysis for paper v2.0: what changed and why |
@@ -70,9 +70,8 @@ GPUs or library versions may produce slightly different probabilities.
 - Native-speaker validation of the machine-labelled apostrophe positions: **not done**; prepared in
   `experiments/annotation/VALIDATION.md`.
 - Only one model was tested. Replication with other models needs a GPU.
-- Author's confirmation of contributions, approval and licences: done (`docs/FINAL_AUTHOR_CONFIRMATION.md`). The
-  supervisor's and the guardian's own confirmations and all signatures are still outstanding
-  (`docs/PUBLICATION_READINESS.md`).
+- Required approvals (author, supervisor, parent/guardian; licences) obtained on 15 Dec 2026; public summary in
+  `docs/FINAL_AUTHOR_CONFIRMATION.md`, signed original held privately.
 
 ## Ethics, licences and citation
 

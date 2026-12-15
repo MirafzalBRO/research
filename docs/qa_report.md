@@ -47,3 +47,9 @@ licence statements compared across all publication files: consistent.
 The research-fair PDF has the same body as the manuscript (resolved sources compared). Pages 1 and 15–16 inspected.
 No change to `experiments/`, `analysis/` or `docs/proposal.md`. Author's confirmation applied; supervisor and
 guardian confirmations and signatures outstanding (`docs/PUBLICATION_READINESS.md`).
+
+## Release, 15 December 2026
+
+After all approvals: `make paper verify test` passed (3 PDFs built, 73 claims, 14 tests); references and figure files
+resolve; research-fair PDF body identical to the manuscript; page 16 inspected; no private names or signatures in the
+repository (scan); `experiments/`, `analysis/` and `docs/proposal.md` unchanged.

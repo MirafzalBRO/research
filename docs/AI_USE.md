@@ -2,7 +2,7 @@
 
 The repository's single statement on who did what, including the use of AI tools. The paper carries the same content
 in shorter form (sections "Author contributions" and "AI tools disclosure" of `manuscript/manuscript.md`). The
-author's answers are in `docs/FINAL_AUTHOR_CONFIRMATION.md`.
+confirmations (public summary) are in `docs/FINAL_AUTHOR_CONFIRMATION.md`.
 
 ## Evidence used
 
@@ -12,18 +12,19 @@ author's answers are in `docs/FINAL_AUTHOR_CONFIRMATION.md`.
 | Experimental record | `experiments/*/outputs/` (`nvidia_smi.txt`, `pip_freeze.txt`, stdout logs), `RESULTS.md`, `NOTE.md` | That each run happened on a Colab T4 GPU at a pinned commit and was committed unmodified; not who pressed Run |
 | Reported by the team | Written instructions from the team's project account (held by Gulbahor), 13–15 Dec 2026 | Topic choice, author name, captain role, grade and school, supervisor's name and role |
 | Repository history | `git log` (history not rewritten) | Every commit up to `0b41435` was made by the AI tool; commits `7ebf57c` and `e689288` (the completed confirmation form) were made from the author's GitHub account |
-| Author confirmation | `docs/FINAL_AUTHOR_CONFIRMATION.md`, committed by the author on 15 Dec 2026 | Which team actions the author did personally; review of the manuscript; sole authorship; responsibility; licence decisions |
+| Author confirmation | Form answers committed by the author on 15 Dec 2026 | Which team actions the author did personally; review of the manuscript; sole authorship; responsibility; licence decisions |
+| Supervisor and guardian confirmation | Signed form held privately; answers reported by the team on 15 Dec 2026 | Supervisor's activities and consent to be named; parent/guardian consent |
 
 The decision log names "the team" or the project account for every human action. The author's confirmation states
-that the author did each of them personally (section A of the form). The supervisor's activities in section D were
-entered by the author and have not been confirmed by the supervisor, so no supervisor activity is attributed.
+that the author did each of them personally (section A of the form). The supervisor's activities come from the
+supervisor's own section of the signed form (section D).
 
 ## Contributors
 
 | Contributor | Role | Basis |
 | --- | --- | --- |
 | Rustamjonov Mirafzal | Sole author; team captain; Angren specialized school | Reported by the team; confirmed by the author |
-| Amanova Zulxumor | Supervisor | Reported by the team and the author; activities not confirmed by the supervisor |
+| Amanova Zulxumor | Supervisor | Supervisor's confirmation (sections D–E) |
 | Other contributors | None | Author's confirmation (section B) |
 | Claude (Anthropic) | AI tool used through Claude Code, 10–15 Dec 2026; not an author | Commit history, decision log |
 
@@ -44,7 +45,7 @@ entered by the author and have not been confirmed by the supervisor, so no super
 | Results review and interpretation | Author reviewed the design, results, interpretation and limitations and requested corrections | Author's confirmation (section C) | Wrote `RESULTS.md` and the paper's interpretation |
 | Literature | None recorded | None | Searched, read and verified all references (`docs/literature/`) |
 | Manuscript | Author requested the paper, reviewed it and requested corrections | Author's confirmation (section C) | Drafted and revised all text, including the translations of version 1 |
-| Supervision | Not confirmed by the supervisor | Form section D (entered by the author) | None |
+| Supervision | Supervisor advised on the topic and question and reviewed the protocol, results and manuscript | Supervisor's confirmation (section D) | None |
 
 ## CRediT audit
 
@@ -58,8 +59,8 @@ entered by the author and have not been confirmed by the supervisor, so no super
 | Formal analysis | AI tool only | Commit history |
 | Visualization | AI tool only | Commit history |
 | Writing – original draft | AI tool only | Commit history |
-| Writing – review & editing | Author | Author's confirmation (section C) |
-| Supervision | Not assigned (supervisor has not confirmed activities) | Form section D |
+| Writing – review & editing | Author; supervisor (review of the manuscript) | Confirmations (sections C, D) |
+| Supervision | Supervisor | Supervisor's confirmation (section D) |
 | Project administration | Author (approvals and requests) | Decision log; author's confirmation |
 
 The AI tool is not listed as an author or CRediT contributor because it cannot take responsibility for the work; its
