@@ -5,7 +5,7 @@
 Tables come from manuscript/tables/*.md (the same generated files as the English paper): only labels are translated,
 decimal points become commas and confidence-interval separators become semicolons. References are copied from the
 English manuscript unchanged. Outputs in manuscript/build/: paper_ru.pdf, paper_uz.pdf, competition_ru.pdf,
-competition_uz.pdf.
+competition_uz.pdf. The research-fair versions put the English abstract first, as the fair requires.
 """
 from __future__ import annotations
 
@@ -156,6 +156,9 @@ def resolved(lang: str, competition: bool) -> str:
     if competition:
         author, date = COMPETITION[lang]
         md = re.sub(r'author:\n  - ".*?"\ndate: ".*?"', f'author:\n  - "{author}"\ndate: "{date}"', md, count=1)
+        # the fair requires the English abstract first
+        m = re.search(r"(## [^\n]+\n\n.*?)(## Abstract \(English\)\n.*?)(?=## 1\.)", md, flags=re.S)
+        md = md[:m.start()] + m.group(2) + m.group(1) + md[m.end():]
     assert "<!-- " not in md
     return md
 

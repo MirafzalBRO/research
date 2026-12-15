@@ -11,6 +11,23 @@ lang: ru
 
 *Перевод английской версии 2.0. При расхождениях приоритет имеет английский текст.*
 
+## Abstract (English)
+
+Uzbek writes the letters oʻ and gʻ with an apostrophe-like mark, but several different characters are used for it in
+practice, and a 2026 law replaces both letters with Ö and Ğ. We asked whether a large language model changes its answer
+to the same question when only this mark changes. In all 900 Uzbek questions of the Belebele reading-comprehension
+benchmark we rewrote the 9,263 occurrences of oʻ/gʻ with five apostrophe characters, a random mixture of them, and Ö/Ğ,
+and compared each version with the official spelling; a meaning-neutral control doubled the same number of spaces.
+Qwen2.5-7B-Instruct was scored deterministically by answer-letter probabilities under a protocol fixed in advance.
+Balanced accuracy in the official spelling was 57.7% (chance 25%). No apostrophe variant reduced accuracy (changes
++0.6 to +1.0 percentage points, pp); no accuracy difference was significant after passage-aware adjustment and Holm
+correction; every variant was non-inferior with a pre-specified 2-pp margin, although two-sided equivalence within
+±2 pp was not established after multiplicity correction. Apostrophe variants changed 4.7–6.6% of answers, no more than
+the control (7.8%), and the size of the tokenization change did not predict which answers changed (odds ratio per SD
+1.20, 95% CI 0.95–1.47). Ö/Ğ left accuracy unchanged (+0.6 pp, 95% CI −1.5 to +2.6) but changed 13.2% of answers,
+5.4 pp more than the control (95% CI 3.1–7.8). The findings concern one model, one task and machine-labelled
+apostrophe positions.
+
 ## Аннотация
 
 В узбекском языке буквы oʻ и gʻ пишутся со знаком, похожим на апостроф, но на практике для него используют несколько
@@ -31,23 +48,6 @@ SD 1,20; 95% доверительный интервал (ДИ) 0,95–1,47). Н
 
 **Ключевые слова:** узбекский язык; орфографическая вариативность; апостроф; токенизация; устойчивость; большие
 языковые модели; Belebele; реформа алфавита
-
-## Abstract (English)
-
-Uzbek writes the letters oʻ and gʻ with an apostrophe-like mark, but several different characters are used for it in
-practice, and a 2026 law replaces both letters with Ö and Ğ. We asked whether a large language model changes its answer
-to the same question when only this mark changes. In all 900 Uzbek questions of the Belebele reading-comprehension
-benchmark we rewrote the 9,263 occurrences of oʻ/gʻ with five apostrophe characters, a random mixture of them, and Ö/Ğ,
-and compared each version with the official spelling; a meaning-neutral control doubled the same number of spaces.
-Qwen2.5-7B-Instruct was scored deterministically by answer-letter probabilities under a protocol fixed in advance.
-Balanced accuracy in the official spelling was 57.7% (chance 25%). No apostrophe variant reduced accuracy (changes
-+0.6 to +1.0 percentage points, pp); no accuracy difference was significant after passage-aware adjustment and Holm
-correction; every variant was non-inferior with a pre-specified 2-pp margin, although two-sided equivalence within
-±2 pp was not established after multiplicity correction. Apostrophe variants changed 4.7–6.6% of answers, no more than
-the control (7.8%), and the size of the tokenization change did not predict which answers changed (odds ratio per SD
-1.20, 95% CI 0.95–1.47). Ö/Ğ left accuracy unchanged (+0.6 pp, 95% CI −1.5 to +2.6) but changed 13.2% of answers,
-5.4 pp more than the control (95% CI 3.1–7.8). The findings concern one model, one task and machine-labelled
-apostrophe positions.
 
 ## 1. Введение
 
